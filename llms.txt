@@ -1,6 +1,6 @@
 # SapheraX Systems GmbH
 
-> SapheraX Systems GmbH aus Dierdorf berät Unternehmen zu Service-, Reinigungs- und Transportrobotik. Wir prüfen den Einsatz kostenlos, empfehlen ein passendes Modell und berechnen die Wirtschaftlichkeit. Danach begleiten wir Lieferung, Einrichtung, Einweisung und Service. Unsere Systeme zeigen wir live im Showroom an der A3 zwischen Köln und Frankfurt. Einsatzgebiet: deutschlandweit, zum Beispiel Koblenz, Neuwied, Köln, Bonn, Siegen, Frankfurt und Wiesbaden. KEENON-Systempartner für Service-, Reinigungs- und Transportroboter. Zielgruppen: Reinigungsfirmen und Gebäudedienstleister, Pflege, Hotellerie, Gastronomie und Handel. Einstieg: kostenlose Machbarkeitsanalyse.
+> SapheraX Systems GmbH aus Dierdorf berät Unternehmen zu Service-, Reinigungs- und Transportrobotik. Wir prüfen den Einsatz kostenlos, empfehlen ein passendes Modell und berechnen die Wirtschaftlichkeit. Danach begleiten wir Lieferung, Einrichtung, Einweisung und Service. Unsere Systeme zeigen wir live im Showroom an der A3 zwischen Köln und Frankfurt. Einsatzgebiet: deutschlandweit, zum Beispiel Koblenz, Neuwied, Köln, Bonn, Siegen, Frankfurt und Wiesbaden. Anbieter und Integrator für Service-, Reinigungs- und Transportrobotik. Zielgruppen: Reinigungsfirmen und Gebäudedienstleister, Pflege, Hotellerie, Gastronomie und Handel. Einstieg: kostenlose Machbarkeitsanalyse.
 
 ## Seiten
 
@@ -13,7 +13,7 @@
   - [Reinigung](https://www.sapherax.com/einsatzbereiche-1/reinigung/)
   - [Transport & Logistik](https://www.sapherax.com/einsatzbereiche-1/transportieren/)
   - Weitere Einsatzbereiche ohne eigene Seite: Facility Management, Krankenhaus und Klinik, Arztpraxis und Therapie, Kantine und Catering, Supermarkt und Lebensmittelhandel, Autohaus, Fitnessstudio, Büro und Verwaltung, Schule, Akademie und Bildung, Messe und Events, Freizeit, Museum und Kino, Industrie und Produktion
-- [Systeme & Lösungen](https://www.sapherax.com/systeme-and-loesungen/): KEENON-Produktübersicht (Serviceroboter, Reinigungsroboter, Transportroboter). Jede Produktseite enthält häufige Fragen mit Antworten (FAQ).
+- [Systeme & Lösungen](https://www.sapherax.com/systeme-and-loesungen/): Produktübersicht mit Robotern von KEENON und Reinigungsrobotern von Gausium (Serviceroboter, Reinigungsroboter, Transportroboter), mit Auswahlhilfe für Reinigungsroboter. Jede Produktseite enthält häufige Fragen mit Antworten (FAQ).
   - [DINERBOT T3](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t3/) - Lieferroboter mit geschlossener Kabine
   - [DINERBOT T8](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t8/) - kompakter Lieferroboter für schmale Wege
   - [DINERBOT T10](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t10/) - Servier- und Lieferroboter, intern auch "Sara" genannt
@@ -23,6 +23,10 @@
   - [KLEENBOT C30](https://www.sapherax.com/systeme-and-loesungen/kleenbot-c30/) - Reinigungsroboter, intern auch "Frieda" genannt
   - [KLEENBOT C40](https://www.sapherax.com/systeme-and-loesungen/kleenbot-c40/) - Reinigungsroboter, intern auch "Ida" genannt
   - [KLEENBOT C55](https://www.sapherax.com/systeme-and-loesungen/kleenbot-c55/) - Reinigungsroboter für mittlere und große Flächen
+  - [Gausium Phantas](https://www.sapherax.com/systeme-and-loesungen/gausium-phantas/) - kompakter 4-in-1 Reinigungsroboter für kleine bis mittlere Flächen
+  - [Gausium Beetle](https://www.sapherax.com/systeme-and-loesungen/gausium-beetle/) - Kehrroboter für große Lager-, Logistik- und Produktionshallen
+  - [Gausium Mira](https://www.sapherax.com/systeme-and-loesungen/gausium-mira/) - Kehr- und Scheuersaugroboter für Supermarkt, Handel und Industrie
+  - [Gausium Marvel](https://www.sapherax.com/systeme-and-loesungen/gausium-marvel/) - Scheuersaugroboter für sehr große Flächen in Industrie und Logistik
   - [Transportroboter S100](https://www.sapherax.com/systeme-and-loesungen/transportroboter-s100/)
   - [Transportroboter S300](https://www.sapherax.com/systeme-and-loesungen/transportroboter-s300/)
 - [Praxisvideos](https://www.sapherax.com/videos/): Produktvideos und Praxisbeispiele je System

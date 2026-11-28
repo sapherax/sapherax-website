@@ -44,6 +44,7 @@ GALLERY_SLUGS = {
     "kleenbot-c30", "kleenbot-c40", "butlerbot-w3",
     "transportroboter-s100", "transportroboter-s300",
     "kleenbot-c55", "dinerbot-t8", "dinerbot-t3",
+    "gausium-phantas", "gausium-beetle", "gausium-mira", "gausium-marvel",
 }
 
 SOCIAL_LINKS = (
@@ -72,6 +73,7 @@ def header_html(rel, active):
         f'<span class="submenu-label">Liefern &amp; Abräumen</span><a href="{rel}systeme-and-loesungen/dinerbot-t3/index.html">DINERBOT T3</a><a href="{rel}systeme-and-loesungen/dinerbot-t8/index.html">DINERBOT T8</a><a href="{rel}systeme-and-loesungen/dinerbot-t9/index.html">DINERBOT T9</a>'
         f'<span class="submenu-label">Präsentieren</span><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">DINERBOT T10</a><a href="{rel}systeme-and-loesungen/dinerbot-t11/index.html">DINERBOT T11</a>'
         f'<span class="submenu-label">Reinigen</span><a href="{rel}systeme-and-loesungen/kleenbot-c30/index.html">KLEENBOT C30</a><a href="{rel}systeme-and-loesungen/kleenbot-c40/index.html">KLEENBOT C40</a><a href="{rel}systeme-and-loesungen/kleenbot-c55/index.html">KLEENBOT C55</a>'
+        f'<a href="{rel}systeme-and-loesungen/gausium-phantas/index.html">Gausium Phantas</a><a href="{rel}systeme-and-loesungen/gausium-beetle/index.html">Gausium Beetle</a><a href="{rel}systeme-and-loesungen/gausium-mira/index.html">Gausium Mira</a><a href="{rel}systeme-and-loesungen/gausium-marvel/index.html">Gausium Marvel</a>'
         f'<span class="submenu-label">Roomservice &amp; Etagenlieferung</span><a href="{rel}systeme-and-loesungen/butlerbot-w3/index.html">BUTLERBOT W3</a>'
         f'<span class="submenu-label">Transportieren</span><a href="{rel}systeme-and-loesungen/transportroboter-s100/index.html">Transportroboter S100</a><a href="{rel}systeme-and-loesungen/transportroboter-s300/index.html">Transportroboter S300</a>'
         '</div></div>\n'
@@ -91,7 +93,7 @@ def footer_html(rel):
         '  <div class="wrap footer-grid">\n'
         '    <div class="footer-brand">\n'
         f'      <div class="logo logo-mark"><img src="{rel}assets/img/logo/icon-96.png" alt="" class="logo-icon"><span class="logo-text">SapheraX</span></div>\n'
-        '      <p>KEENON-Systempartner für Servicerobotik, Reinigungsrobotik und Transportrobotik.</p>\n'
+        '      <p>Anbieter und Integrator für Service-, Reinigungs- und Transportrobotik.</p>\n'
         f'      {SOCIAL_LINKS}\n'
         '    </div>\n'
         '    <div class="footer-col">\n'
