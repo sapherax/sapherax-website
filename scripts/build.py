@@ -337,13 +337,12 @@ def _model_img(m):
 
 
 def rkarten_html(rel):
-    order = {"bis-3000": 0, "3000-8000": 1, "ueber-8000": 2}
-    ms = sorted(load_clean()["modelle"], key=lambda m: min(order[k] for k in m["klassen"]))
+    ms = _tabellen_modelle()
     names = {k["id"]: k["name"] for k in load_clean()["klassen"]}
     cards = []
     for m in ms:
         tags = "".join(f'<span class="rk-tag">{names[k]}</span>' for k in m["klassen"])
-        price = pricecard_html(m["preis"][0], m["preis"][1])
+        price = pricecard_html(m["preis"][0]) if m.get("preise") else pricecard_html(m["preis"][0], m["preis"][1])
         cards.append(
             f'<a class="card product-card rk-card" href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">'
             f'<img src="{rel}{_model_img(m)}" class="hero-preview" alt="{m["name"]}" loading="lazy">'
