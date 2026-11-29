@@ -177,7 +177,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129x"
+THEME_VERSION = "20261129y"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -425,10 +425,23 @@ DATENBLATT_RE = re.compile(r'<!--datenblatt-->.*?<!--/datenblatt-->', re.S)
 def datenblatt_html(slug, rel):
     if slug and os.path.exists(os.path.join(REPO, "assets", "datenblaetter", f"{slug}.pdf")):
         inner = (f'<a href="{rel}assets/datenblaetter/{slug}.pdf" class="btn btn-secondary bb-datenblatt" '
-                 f'target="_blank" rel="noopener">SapheraX Datenblatt (PDF)</a>')
+                 f'target="_blank" rel="noopener">Datenblatt (PDF)</a>')
     else:
         inner = '<span class="bb-datenblatt-folgt">Datenblatt folgt</span>'
     return "<!--datenblatt-->" + inner + "<!--/datenblatt-->"
+
+
+# Herstellerflyer (Gausium): Download aus assets/downloads/<ordner>-flyer-de.pdf
+FLYER_RE = re.compile(r'<!--flyer-->.*?<!--/flyer-->', re.S)
+
+
+def flyer_html(slug, rel):
+    if slug and os.path.exists(os.path.join(REPO, "assets", "downloads", f"{slug}-flyer-de.pdf")):
+        inner = (f'<a href="{rel}assets/downloads/{slug}-flyer-de.pdf" class="btn btn-secondary bb-datenblatt" '
+                 f'target="_blank" rel="noopener">Flyer (PDF)</a>')
+    else:
+        inner = ""
+    return "<!--flyer-->" + inner + "<!--/flyer-->"
 
 
 def canonical_html(path_parts):
@@ -465,6 +478,7 @@ def process(path, check_only):
     content = PROTO_BANNER_RE.sub("", content)
     content = PRICE_RE.sub(lambda m: price_html(slug), content, count=1)
     content = DATENBLATT_RE.sub(lambda m: datenblatt_html(slug, rel), content)
+    content = FLYER_RE.sub(lambda m: flyer_html(slug, rel), content)
     content = PRICECARD_RE.sub(lambda m: pricecard_html(m.group(1), m.group(2)), content)
     content = FLAECHEN_RE.sub(lambda m: flaechen_html(slug, rel), content, count=1)
     content = RKARTEN_RE.sub(lambda m: rkarten_html(rel), content, count=1)

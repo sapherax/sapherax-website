@@ -278,3 +278,4 @@ body section.flaechen-box { padding: 48px 0 0; }
 @media (min-width: 701px) { body.home .grid-3 > .card-wide { grid-column: span 2; } body.home .grid-3 > .card-wide img { height: 260px; } }
 .bb-datenblatt-folgt { display: block; text-align: center; font-size: 14px; color: var(--text-muted); padding: 6px 0; }
 .download-list .bb-datenblatt-folgt { text-align: left; }
+@media (min-width: 901px) and (max-width: 1180px) { nav.main { gap: 14px; } nav.main > a, nav.main .has-submenu > a { font-size: 13.5px; white-space: nowrap; } header.site .btn-primary { white-space: nowrap; padding: 10px 16px; font-size: 13.5px; } }
