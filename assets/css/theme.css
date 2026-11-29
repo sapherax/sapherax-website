@@ -288,3 +288,10 @@ header.site .btn-primary { position: relative; }
 @media (min-width: 700px) { .quiz-options-models { grid-template-columns: 1fr 1fr; } }
 .quiz-group { grid-column: 1 / -1; margin: 10px 0 0; font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
 .quiz-group:first-child { margin-top: 0; }
+
+/* Startseite: neues Hero Foto (Aufstellung der Roboter) */
+.hero-home.hero-photo::before { background-image: var(--hero-img); background-size: cover; background-position: var(--hero-pos, center); }
+@media (max-width: 900px) {
+  .hero-home.hero-photo::before { aspect-ratio: 900 / 856; background-image: var(--hero-img-m); background-size: cover; background-position: center bottom; }
+}
+.hero-home.hero-photo .hero-postcard-tag { display: none; }

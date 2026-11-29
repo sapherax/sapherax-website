@@ -179,7 +179,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129z"
+THEME_VERSION = "20261130b"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
