@@ -6,13 +6,16 @@
 
 - [Startseite](https://www.sapherax.com/): Überblick über Leistungen und Positionierung
 - [Einsatzbereiche](https://www.sapherax.com/einsatzbereiche-1/): Übersicht aller Branchen
+  - [Industrie und Logistik](https://www.sapherax.com/einsatzbereiche-1/industrie/): Bodenreinigung für Produktions-, Lager- und Logistikhallen von 1.000 bis über 10.000 m² mit Gausium Beetle, Beetle 2.0, Mira, Marvel und KEENON KLEENBOT C40
+  - [Autohaus](https://www.sapherax.com/einsatzbereiche-1/autohaus/): Showroom, Kundenbereich und Werkstatt mit KEENON KLEENBOT C40, Gausium Phantas und Mira, dazu MARKETING BOT T10 als Infopoint
+  - [Fitness und Freizeit](https://www.sapherax.com/einsatzbereiche-1/fitness/): Trainingsflächen mit KEENON KLEENBOT C30, C40 und Gausium Phantas
   - [Gastronomie](https://www.sapherax.com/einsatzbereiche-1/gastronomie/)
   - [Hotellerie](https://www.sapherax.com/einsatzbereiche-1/hotellerie/)
-  - [Handel](https://www.sapherax.com/einsatzbereiche-1/handel/)
+  - [Handel](https://www.sapherax.com/einsatzbereiche-1/handel/): Bodenreinigung für Supermarkt, Bau- und Gartenmarkt sowie Marketing und Infopoint
   - [Pflege](https://www.sapherax.com/einsatzbereiche-1/pflege/)
   - [Reinigung](https://www.sapherax.com/einsatzbereiche-1/reinigung/)
   - [Transport & Logistik](https://www.sapherax.com/einsatzbereiche-1/transportieren/)
-  - Weitere Einsatzbereiche ohne eigene Seite: Facility Management, Krankenhaus und Klinik, Arztpraxis und Therapie, Kantine und Catering, Supermarkt und Lebensmittelhandel, Autohaus, Fitnessstudio, Büro und Verwaltung, Schule, Akademie und Bildung, Messe und Events, Freizeit, Museum und Kino, Industrie und Produktion
+  - Weitere Einsatzbereiche ohne eigene Seite: Facility Management, Krankenhaus und Klinik, Arztpraxis und Therapie, Kantine und Catering, Supermarkt und Lebensmittelhandel, Büro und Verwaltung, Schule, Akademie und Bildung, Messe und Events, Freizeit, Museum und Kino, Industrie und Produktion
 - [Systeme & Lösungen](https://www.sapherax.com/systeme-and-loesungen/): Produktübersicht mit Robotern von KEENON und Reinigungsrobotern von Gausium (Serviceroboter, Reinigungsroboter, Transportroboter), mit Auswahlhilfe für Reinigungsroboter. Jede Produktseite enthält häufige Fragen mit Antworten (FAQ).
   - [Reinigungsroboter im Vergleich](https://www.sapherax.com/systeme-and-loesungen/reinigung/) - alle Reinigungsroboter mit Flächenleistung in m² pro Stunde, schmalstem Gang, Bodenbelägen, Laufzeit, Ladezeit und Preis, dazu eine Auswahlhilfe nach Fläche (bis 3.000, 3.000 bis 8.000, über 8.000 m²), Verschmutzung und Gangbreite
   - [DINERBOT T3](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t3/) - Lieferroboter mit geschlossener Kabine

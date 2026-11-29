@@ -251,3 +251,27 @@ body section.flaechen-box { padding: 48px 0 0; }
 .px-card dt { font-family: var(--font-head); font-weight: 700; color: var(--sx-navy); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .px-card dd { margin: 0; }
 .auswahl-table tr.row-price td { white-space: normal; }
+
+/* ---------- Schritt 7: Branchenseiten ---------- */
+.br-cost { margin-top: 32px; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--silver-line); padding: 24px 28px; }
+.br-cost h3 { margin: 0 0 12px; font-size: 19px; }
+.br-cost .check-list { display: grid; gap: 6px 24px; grid-template-columns: 1fr; margin: 0; }
+@media (min-width: 800px) { .br-cost .check-list { grid-template-columns: 1fr 1fr; } }
+.br-reasons { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 32px; }
+.br-reason { position: relative; padding-top: 22px; }
+.br-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sx-cyan-tint); color: var(--sx-cyan-dark); font-family: var(--font-head); font-weight: 800; margin-bottom: 10px; }
+.br-stats { margin-top: 40px; }
+.ah-box-white { background: #fff; border: 1px solid var(--silver-line); }
+.br-models { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.br-econ { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) { .br-econ { grid-template-columns: 1.1fr 1fr; gap: 48px; } }
+.br-econ h2 { margin-top: 0; }
+.br-calc { background: linear-gradient(120deg, var(--sx-navy) 0%, var(--sx-navy-2) 100%); color: #DCE4F2; border-radius: var(--radius-lg); padding: 28px 30px; }
+.br-calc h3 { color: #fff; margin: 0 0 14px; }
+.br-calc dl { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; margin: 0; }
+.br-calc dt { font-size: 15px; }
+.br-calc dd { margin: 0; font-family: var(--font-head); font-weight: 700; color: #fff; text-align: right; }
+.br-calc dd.br-total { color: var(--sx-cyan); font-size: 22px; }
+.br-calc .table-legend { color: #9FB0CC; margin-top: 16px; }
+.br-reasons { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.br-stats .stat-num { font-size: clamp(30px, 3.2vw, 42px); }
