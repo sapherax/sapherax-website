@@ -174,7 +174,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129q"
+THEME_VERSION = "20261129r"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -372,9 +372,13 @@ def auswahl_html():
     for z in d["auswahl_zeilen"]:
         cells = "".join(f'<td class="dots-{m["auswahl"][z["id"]]}">{dots[m["auswahl"][z["id"]]]}</td>' for m in ms)
         body += f'<tr><th scope="row">{z["name"]}</th>{cells}</tr>'
+    body += f'<tr class="row-group"><th scope="row" colspan="{len(ms) + 1}">Bodenbelag laut Hersteller</th></tr>'
+    for z in d["boden_zeilen"]:
+        cells = "".join('<td class="ok">✓</td>' if m["boeden"][z["id"]] else '<td class="no">–</td>' for m in ms)
+        body += f'<tr><th scope="row">{z["name"]}</th>{cells}</tr>'
     return ('<!--auswahltabelle--><div class="table-scroll"><table class="sx-table auswahl-table">'
             f'<thead><tr><th scope="col">Ihre Situation</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
-            '<p class="table-legend">●●● sehr gut geeignet · ●● geeignet · ● nur eingeschränkt</p><!--/auswahltabelle-->')
+            '<p class="table-legend">●●● sehr gut geeignet · ●● geeignet · ● nur eingeschränkt · ✓ laut Hersteller geeignet · – nicht vorgesehen</p><!--/auswahltabelle-->')
 
 
 def vergleich_html(rel):
@@ -382,7 +386,7 @@ def vergleich_html(rel):
     prices = load_prices()["modelle"]
     rows = [("Einsatzbereiche", "einsatz"), ("Funktionen", "funktionen"), ("Flächenleistung theoretisch", "leistung_theoretisch"),
             ("Flächenleistung real", "leistung_real"), ("Fläche pro Akkuladung", "flaeche_ladung"),
-            ("Schmalster Gang", "gang"), ("Laufzeit", "laufzeit"), ("Ladezeit", "ladezeit"), ("Einsatzort", "einsatzort")]
+            ("Schmalster Gang", "gang"), ("Bodenbeläge", "boden"), ("Laufzeit", "laufzeit"), ("Ladezeit", "ladezeit"), ("Einsatzort", "einsatzort")]
     head = '<th scope="col">Daten</th>' + "".join(
         f'<th scope="col"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["kurz"]}</a></th>' for m in ms)
     body = ""

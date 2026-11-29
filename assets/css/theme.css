@@ -235,3 +235,6 @@ body section.flaechen-box { padding: 48px 0 0; }
 .vergleich-table .row-price td strong { font-family: var(--font-head); color: var(--sx-navy); }
 .vergleich-table thead th { white-space: normal; }
 .vergleich-table { min-width: 860px; }
+.auswahl-table tr.row-group th { background: var(--sx-cyan-tint); color: var(--sx-navy); font-family: var(--font-head); font-weight: 700; font-size: 13px; }
+.auswahl-table td.ok { color: var(--sx-cyan-dark); font-weight: 700; }
+.auswahl-table td.no { color: var(--text-muted); }

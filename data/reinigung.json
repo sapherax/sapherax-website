@@ -93,7 +93,14 @@
         "aussen": 1,
         "buero": 1
       },
-      "ergaenzt": false
+      "ergaenzt": false,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 0,
+        "pvc": 0,
+        "parkett": 0,
+        "teppich": 0
+      }
     },
     {
       "id": "gausium-beetle-2-0",
@@ -130,7 +137,14 @@
         "aussen": 3,
         "buero": 1
       },
-      "ergaenzt": true
+      "ergaenzt": true,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 0,
+        "pvc": 0,
+        "parkett": 0,
+        "teppich": 0
+      }
     },
     {
       "id": "gausium-mira",
@@ -167,7 +181,14 @@
         "aussen": 1,
         "buero": 2
       },
-      "ergaenzt": false
+      "ergaenzt": false,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 1,
+        "pvc": 1,
+        "parkett": 0,
+        "teppich": 0
+      }
     },
     {
       "id": "gausium-marvel",
@@ -204,7 +225,14 @@
         "aussen": 1,
         "buero": 1
       },
-      "ergaenzt": false
+      "ergaenzt": false,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 1,
+        "pvc": 1,
+        "parkett": 0,
+        "teppich": 0
+      }
     },
     {
       "id": "kleenbot-c40",
@@ -240,7 +268,14 @@
         "aussen": 1,
         "buero": 3
       },
-      "ergaenzt": false
+      "ergaenzt": false,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 1,
+        "pvc": 1,
+        "parkett": 1,
+        "teppich": 1
+      }
     },
     {
       "id": "kleenbot-c30",
@@ -276,7 +311,14 @@
         "aussen": 1,
         "buero": 3
       },
-      "ergaenzt": true
+      "ergaenzt": true,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 1,
+        "pvc": 1,
+        "parkett": 1,
+        "teppich": 1
+      }
     },
     {
       "id": "kleenbot-c55",
@@ -313,7 +355,14 @@
         "aussen": 1,
         "buero": 1
       },
-      "ergaenzt": true
+      "ergaenzt": true,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 1,
+        "pvc": 1,
+        "parkett": 0,
+        "teppich": 0
+      }
     },
     {
       "id": "gausium-phantas",
@@ -364,6 +413,13 @@
             "phantas-extra"
           ]
         ]
+      },
+      "boeden": {
+        "beton": 1,
+        "fliesen": 1,
+        "pvc": 1,
+        "parkett": 1,
+        "teppich": 1
       }
     },
     {
@@ -400,7 +456,14 @@
         "aussen": 1,
         "buero": 3
       },
-      "ergaenzt": true
+      "ergaenzt": true,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 1,
+        "pvc": 1,
+        "parkett": 1,
+        "teppich": 1
+      }
     }
   ],
   "tabellen_reihenfolge": [
@@ -412,5 +475,27 @@
     "kleenbot-c55",
     "gausium-beetle",
     "gausium-beetle-2-0"
+  ],
+  "boden_zeilen": [
+    {
+      "id": "beton",
+      "name": "Beton, Epoxid"
+    },
+    {
+      "id": "fliesen",
+      "name": "Fliesen, Naturstein, Terrazzo"
+    },
+    {
+      "id": "pvc",
+      "name": "PVC, Vinyl, Linoleum"
+    },
+    {
+      "id": "parkett",
+      "name": "Parkett, Holz"
+    },
+    {
+      "id": "teppich",
+      "name": "Teppich, kurzflorig"
+    }
   ]
 }
