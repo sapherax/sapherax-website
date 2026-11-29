@@ -134,3 +134,15 @@ body.home .grid-3 > .card-wide h3 { font-size: 24px; }
 .hero-home .wrap > p.lead { max-width: 440px; }
 @media (min-width: 901px) { .hero-home .wrap { padding-top: 96px; } }
 .hero-home h1 .h1-sub { display: block; margin-top: .15em; }
+
+/* ---------- Schritt 3: Megamenü Systeme & Lösungen ---------- */
+nav.main .submenu a small { font-size: 11px; color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+@media (min-width: 901px) {
+  nav.main .has-submenu:hover .submenu.submenu-mega { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; min-width: 640px; padding: 12px; }
+  nav.main .submenu-mega .submenu-label { white-space: nowrap; }
+  nav.main .submenu-mega .submenu-col:first-child { background: var(--sx-bg-soft); border-radius: 12px; padding: 4px; }
+}
+@media (max-width: 900px) {
+  nav.main .submenu-mega .submenu-col + .submenu-col { margin-top: 4px; border-top: 1px solid var(--border); }
+  nav.main .submenu a small { display: block; margin: 2px 0 0; }
+}

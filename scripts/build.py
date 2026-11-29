@@ -68,15 +68,24 @@ def header_html(rel, active):
         '<button class="nav-toggle" aria-label="Menü öffnen" onclick="document.querySelector(\'nav.main\').classList.toggle(\'open\')">&#9776;</button>\n'
         '    <nav class="main">\n'
         f'      <div class="has-submenu"><a href="{rel}index.html"{cls("home")}>Home</a><div class="submenu"><a href="{rel}index.html#angebot">Unser Angebot für Sie</a><a href="{rel}index.html#loesungen">Unsere Lösungen im Überblick</a><a href="{rel}index.html#branchen">Lösungen nach Branche</a><a href="{rel}index.html#marketing">Marketing und Aufmerksamkeit</a><a href="{rel}index.html#gebaeudedienstleister">Angebot für Gebäudedienstleister</a><a href="{rel}index.html#referenzprojekte">Referenzprojekte</a><a href="{rel}index.html#praxis">Robotik in der Praxis</a><a href="{rel}index.html#ablauf">So arbeiten wir</a></div></div>\n'
-        f'      <div class="has-submenu"><a href="{rel}einsatzbereiche-1/index.html"{cls("einsatzbereiche")}>Einsatzbereiche</a><div class="submenu"><a href="{rel}einsatzbereiche-1/gastronomie/index.html">Gastronomie</a><a href="{rel}einsatzbereiche-1/hotellerie/index.html">Hospitality / Hotels</a><a href="{rel}einsatzbereiche-1/handel/index.html">Handel &amp; Marketing</a><a href="{rel}einsatzbereiche-1/pflege/index.html">Pflege &amp; Betreuung</a><a href="{rel}einsatzbereiche-1/reinigung/index.html">Reinigung &amp; Hygiene</a><a href="{rel}einsatzbereiche-1/transportieren/index.html">Transport &amp; Logistik</a></div></div>\n'
-        f'      <div class="has-submenu"><a href="{rel}systeme-and-loesungen/index.html"{cls("systeme")}>Systeme &amp; Lösungen</a><div class="submenu">'
-        f'<span class="submenu-label">Liefern &amp; Abräumen</span><a href="{rel}systeme-and-loesungen/dinerbot-t3/index.html">DINERBOT T3</a><a href="{rel}systeme-and-loesungen/dinerbot-t8/index.html">DINERBOT T8</a><a href="{rel}systeme-and-loesungen/dinerbot-t9/index.html">DINERBOT T9</a>'
-        f'<span class="submenu-label">Präsentieren</span><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">DINERBOT T10</a><a href="{rel}systeme-and-loesungen/dinerbot-t11/index.html">DINERBOT T11</a>'
-        f'<span class="submenu-label">Reinigen</span><a href="{rel}systeme-and-loesungen/kleenbot-c30/index.html">KLEENBOT C30</a><a href="{rel}systeme-and-loesungen/kleenbot-c40/index.html">KLEENBOT C40</a><a href="{rel}systeme-and-loesungen/kleenbot-c55/index.html">KLEENBOT C55</a>'
-        f'<a href="{rel}systeme-and-loesungen/gausium-phantas/index.html">Gausium Phantas</a><a href="{rel}systeme-and-loesungen/gausium-beetle/index.html">Gausium Beetle</a><a href="{rel}systeme-and-loesungen/gausium-mira/index.html">Gausium Mira</a><a href="{rel}systeme-and-loesungen/gausium-marvel/index.html">Gausium Marvel</a>'
+        f'      <div class="has-submenu"><a href="{rel}systeme-and-loesungen/index.html"{cls("systeme")}>Systeme &amp; Lösungen</a><div class="submenu submenu-mega">'
+        f'<div class="submenu-col"><span class="submenu-label">Reinigungsroboter</span>'
+        f'<a href="{rel}systeme-and-loesungen/index.html#reinigen">Übersicht</a>'
+        f'<a href="{rel}systeme-and-loesungen/kleenbot-c30/index.html">KEENON KLEENBOT C30</a>'
+        f'<a href="{rel}systeme-and-loesungen/kleenbot-c40/index.html">KEENON KLEENBOT C40 <small>mit Ladestation oder Workstation</small></a>'
+        f'<a href="{rel}systeme-and-loesungen/kleenbot-c55/index.html">KEENON KLEENBOT C55</a>'
+        f'<a href="{rel}systeme-and-loesungen/gausium-phantas/index.html">Gausium Phantas <small>und Phantas Extra</small></a>'
+        f'<a href="{rel}systeme-and-loesungen/gausium-mira/index.html">Gausium Mira</a>'
+        f'<a href="{rel}systeme-and-loesungen/gausium-beetle/index.html">Gausium Beetle <small>und Beetle 2.0</small></a>'
+        f'<a href="{rel}systeme-and-loesungen/gausium-marvel/index.html">Gausium Marvel</a>'
+        f'</div><div class="submenu-col">'
+        f'<span class="submenu-label">Gastronomie</span><a href="{rel}systeme-and-loesungen/dinerbot-t3/index.html">DINERBOT T3</a><a href="{rel}systeme-and-loesungen/dinerbot-t8/index.html">DINERBOT T8</a><a href="{rel}systeme-and-loesungen/dinerbot-t9/index.html">DINERBOT T9</a><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">MARKETING BOT T10</a><a href="{rel}systeme-and-loesungen/dinerbot-t11/index.html">DINERBOT T11</a>'
+        f'<span class="submenu-label">Marketing und Infopoint</span><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">MARKETING BOT T10</a>'
         f'<span class="submenu-label">Roomservice &amp; Etagenlieferung</span><a href="{rel}systeme-and-loesungen/butlerbot-w3/index.html">BUTLERBOT W3</a>'
         f'<span class="submenu-label">Transportieren</span><a href="{rel}systeme-and-loesungen/transportroboter-s100/index.html">Transportroboter S100</a><a href="{rel}systeme-and-loesungen/transportroboter-s300/index.html">Transportroboter S300</a>'
+        f'</div>'
         '</div></div>\n'
+        f'      <div class="has-submenu"><a href="{rel}einsatzbereiche-1/index.html"{cls("einsatzbereiche")}>Einsatzbereiche</a><div class="submenu"><a href="{rel}einsatzbereiche-1/gastronomie/index.html">Gastronomie</a><a href="{rel}einsatzbereiche-1/hotellerie/index.html">Hospitality / Hotels</a><a href="{rel}einsatzbereiche-1/handel/index.html">Handel &amp; Marketing</a><a href="{rel}einsatzbereiche-1/pflege/index.html">Pflege &amp; Betreuung</a><a href="{rel}einsatzbereiche-1/reinigung/index.html">Reinigung &amp; Hygiene</a><a href="{rel}einsatzbereiche-1/transportieren/index.html">Transport &amp; Logistik</a></div></div>\n'
         f'      <div class="has-submenu"><a href="{rel}service/index.html"{cls("service")}>Leistungen</a><div class="submenu"><a href="{rel}kontakt/termin/index.html">Machbarkeitsanalyse</a><a href="{rel}service/projekt-und-service/index.html">Projekt und Service</a><a href="{rel}service/integrationen/index.html">Integrationen</a><a href="{rel}roi-rechner/index.html">ROI-Rechner</a><a href="{rel}faq/index.html">FAQ</a><a href="{rel}wissen/index.html">Wissen</a></div></div>\n'
         f'      <a href="{rel}unternehmen/referenzen/index.html"{cls("referenzen")}>Referenzen</a>\n'
         f'      <div class="has-submenu"><a href="{rel}unternehmen/index.html"{cls("unternehmen")}>Unternehmen</a><div class="submenu"><a href="{rel}unternehmen/ansprechpartner/index.html">Ansprechpartner</a><a href="{rel}unternehmen/jobs/index.html">Jobs</a><a href="{rel}kontakt/index.html">Kontakt</a></div></div>\n'
@@ -152,7 +161,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129g"
+THEME_VERSION = "20261129i"
 
 # Preise auf Produktseiten: erst nach Freigabe durch Jochen auf True setzen.
 # Die Preisdatei liegt bewusst ausserhalb des Repos (Ordner "Preisliste fuer Webshop").
