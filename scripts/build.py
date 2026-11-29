@@ -356,7 +356,7 @@ def auswahl_html():
     d = load_clean()
     ms = d["modelle"]
     dots = {3: "●●●", 2: "●●", 1: "●"}
-    head = "".join(f'<th scope="col">{m["kurz"]}{"<sup>*</sup>" if m["ergaenzt"] else ""}</th>' for m in ms)
+    head = "".join(f'<th scope="col">{m["kurz"]}</th>' for m in ms)
     body = ""
     for z in d["auswahl_zeilen"]:
         cells = "".join(f'<td class="dots-{m["auswahl"][z["id"]]}">{dots[m["auswahl"][z["id"]]]}</td>' for m in ms)
