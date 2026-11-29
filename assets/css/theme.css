@@ -275,3 +275,4 @@ body section.flaechen-box { padding: 48px 0 0; }
 .br-calc .table-legend { color: #9FB0CC; margin-top: 16px; }
 .br-reasons { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .br-stats .stat-num { font-size: clamp(30px, 3.2vw, 42px); }
+@media (min-width: 701px) { body.home .grid-3 > .card-wide { grid-column: span 2; } body.home .grid-3 > .card-wide img { height: 260px; } }
