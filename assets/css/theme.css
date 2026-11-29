@@ -309,3 +309,7 @@ header.site .btn-primary { position: relative; }
       rgba(255,255,255,.85);
   }
 }
+
+/* Infopoint Bilder im Hochformat */
+.feature-split img.ip-portrait { width: auto; max-width: 100%; max-height: 560px; justify-self: center; }
+@media (max-width: 760px) { .feature-split img.ip-portrait { max-height: 460px; } }
