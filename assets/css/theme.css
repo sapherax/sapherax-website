@@ -133,4 +133,4 @@ body.home .grid-3 > .card-wide h3 { font-size: 24px; }
 .hero-home .wrap > h1 { max-width: 13em; }
 .hero-home .wrap > p.lead { max-width: 440px; }
 @media (min-width: 901px) { .hero-home .wrap { padding-top: 96px; } }
-.hero-home h1 .h1-sub { display: block; color: var(--sx-cyan); margin-top: .15em; }
+.hero-home h1 .h1-sub { display: block; margin-top: .15em; }
