@@ -1,0 +1,144 @@
+{
+  "stand": "Preisliste November 2026",
+  "quelle": "Konzept Website Redesign, Tabelle 5.3",
+  "mwst_anzeige": "netto",
+  "hinweise": {
+    "netto": "Alle Preise netto zzgl. MwSt.",
+    "zielgruppe": "Angebot nur für Gewerbetreibende.",
+    "leasing": "Andere Laufzeiten auf Anfrage.",
+    "miete": "auf Anfrage",
+    "station_gausium": "Ohne Workstation übernimmt Ihr Team Laden, Wasser nachfüllen und Entleeren.",
+    "service": "Servicepakete folgen in Kürze.",
+    "analyse": "Die Machbarkeitsanalyse vor Ort ist kostenlos."
+  },
+  "modelle": {
+    "kleenbot-c30": {
+      "name": "KEENON KLEENBOT C30",
+      "varianten": [
+        {"id": "c30", "name": "KEENON KLEENBOT C30", "kauf_netto": 8150, "leasing_ab_monat_netto": 194, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "kleenbot-c40": {
+      "name": "KEENON KLEENBOT C40",
+      "varianten": [
+        {"id": "c40-ladestation", "name": "mit Ladestation", "kauf_netto": 13420, "leasing_ab_monat_netto": 319, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"},
+        {"id": "c40-workstation", "name": "inkl. Workstation", "kauf_netto": 14500, "leasing_ab_monat_netto": 344, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "kleenbot-c55": {
+      "name": "KEENON KLEENBOT C55",
+      "varianten": [
+        {"id": "c55", "name": "KEENON KLEENBOT C55", "kauf_netto": "auf Anfrage", "leasing_ab_monat_netto": "auf Anfrage", "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "gausium-phantas": {
+      "name": "Gausium Phantas",
+      "varianten": [
+        {"id": "phantas", "name": "Phantas", "kauf_netto": 12999, "leasing_ab_monat_netto": 309, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"},
+        {"id": "phantas-extra", "name": "Phantas Extra", "kauf_netto": 13999, "leasing_ab_monat_netto": 332, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": [
+        {"name": "Workstation", "preis_netto": 2000, "empfohlen": true},
+        {"name": "Ladestation", "preis_netto": 1000, "empfohlen": false}
+      ]
+    },
+    "gausium-mira": {
+      "name": "Gausium Mira",
+      "varianten": [
+        {"id": "mira", "name": "Gausium Mira", "kauf_netto": 17999, "leasing_ab_monat_netto": 427, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": [
+        {"name": "Workstation", "preis_netto": 3000, "empfohlen": true}
+      ]
+    },
+    "gausium-omnie": {
+      "name": "Gausium Omnie",
+      "varianten": [
+        {"id": "omnie", "name": "Gausium Omnie", "kauf_netto": 29000, "leasing_ab_monat_netto": 689, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": [
+        {"name": "Workstation", "preis_netto": 3000, "empfohlen": true}
+      ]
+    },
+    "gausium-beetle": {
+      "name": "Gausium Beetle",
+      "varianten": [
+        {"id": "beetle", "name": "Beetle (Halle innen)", "kauf_netto": 15999, "leasing_ab_monat_netto": 380, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"},
+        {"id": "beetle-2-0", "name": "Beetle 2.0 (innen und außen)", "kauf_netto": 19999, "leasing_ab_monat_netto": 475, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": [
+        {"name": "Ladestation", "preis_netto": 1000, "empfohlen": true}
+      ]
+    },
+    "gausium-marvel": {
+      "name": "Gausium Marvel",
+      "varianten": [
+        {"id": "marvel", "name": "Gausium Marvel", "kauf_netto": 32999, "leasing_ab_monat_netto": 784, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": [
+        {"name": "Workstation", "preis_netto": 5000, "empfohlen": true}
+      ]
+    },
+    "dinerbot-t3": {
+      "name": "DINERBOT T3",
+      "varianten": [
+        {"id": "t3", "name": "DINERBOT T3", "kauf_netto": 12980, "leasing_ab_monat_netto": 308, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "dinerbot-t8": {
+      "name": "DINERBOT T8",
+      "varianten": [
+        {"id": "t8", "name": "DINERBOT T8", "kauf_netto": 8500, "leasing_ab_monat_netto": 202, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "dinerbot-t9": {
+      "name": "DINERBOT T9",
+      "varianten": [
+        {"id": "t9", "name": "DINERBOT T9", "kauf_netto": 8500, "leasing_ab_monat_netto": 202, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "dinerbot-t10": {
+      "name": "MARKETING BOT T10",
+      "varianten": [
+        {"id": "t10", "name": "MARKETING BOT T10", "kauf_netto": 12300, "leasing_ab_monat_netto": 292, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "dinerbot-t11": {
+      "name": "DINERBOT T11",
+      "varianten": [
+        {"id": "t11", "name": "DINERBOT T11", "kauf_netto": 10600, "leasing_ab_monat_netto": 252, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "butlerbot-w3": {
+      "name": "BUTLERBOT W3",
+      "varianten": [
+        {"id": "w3", "name": "BUTLERBOT W3", "kauf_netto": 14850, "leasing_ab_monat_netto": 353, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": [
+        {"name": "Aufzugsanbindung", "preis_netto": "nach Analyse", "empfohlen": false}
+      ]
+    },
+    "transportroboter-s100": {
+      "name": "KEENON S100",
+      "varianten": [
+        {"id": "s100", "name": "KEENON S100", "kauf_netto": 13900, "leasing_ab_monat_netto": 330, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    },
+    "transportroboter-s300": {
+      "name": "KEENON S300",
+      "varianten": [
+        {"id": "s300", "name": "KEENON S300", "kauf_netto": 17900, "leasing_ab_monat_netto": 425, "leasing_laufzeit_monate": 48, "miete": "auf Anfrage"}
+      ],
+      "zubehoer": []
+    }
+  }
+}

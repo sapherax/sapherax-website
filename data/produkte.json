@@ -1,0 +1,431 @@
+{
+  "stand": "2026-11-29",
+  "hinweis": "Technische Kennzahlen nur aus öffentlichen Herstellerangaben. Preise stehen ausschließlich in data/preise.json.",
+  "kategorien": {
+    "reinigung": ["Kehren", "Schrubben", "Saugen und Wischen", "kombiniert"],
+    "service": ["Servieren", "Marketing und Empfang", "Hotel", "Transport"]
+  },
+  "produkte": [
+    {
+      "slug": "gausium-beetle",
+      "hersteller": "Gausium",
+      "name": "Beetle",
+      "bereich": "Reinigung",
+      "kategorie": "Kehren",
+      "einsatz": "Kehrt große Lager-, Logistik- und Produktionshallen trocken. Nimmt Staub, Späne, Sand und Verpackungsreste auf.",
+      "branchen": ["Industrie und Logistik", "Handel"],
+      "seite": "systeme-and-loesungen/gausium-beetle/",
+      "bild": "assets/img/products/gausium-beetle/card.jpg",
+      "datenblatt": "assets/datenblaetter/gausium-beetle.pdf",
+      "varianten": [
+        {
+          "id": "beetle",
+          "name": "Beetle",
+          "zusatz": "Halle innen",
+          "kennzahlen": [
+            {"label": "Arbeitsbreite", "wert": "750 mm"},
+            {"label": "Flächenleistung theoretisch", "wert": "bis 3.240 m²/h"},
+            {"label": "Laufzeit", "wert": "ca. 3 h"}
+          ]
+        },
+        {
+          "id": "beetle-2-0",
+          "name": "Beetle 2.0",
+          "zusatz": "innen und außen",
+          "kennzahlen": [
+            {"label": "Arbeitsbreite", "wert": "750 mm"},
+            {"label": "Schutzart", "wert": "IP54 mit Regensensor"},
+            {"label": "Laufzeit", "wert": "ca. 5 h"}
+          ]
+        }
+      ],
+      "zubehoer": {
+        "empfohlen": ["Ladestation"],
+        "alternativ": []
+      }
+    },
+    {
+      "slug": "gausium-mira",
+      "hersteller": "Gausium",
+      "name": "Mira",
+      "bereich": "Reinigung",
+      "kategorie": "kombiniert",
+      "einsatz": "Kehrt und schrubbt in einer Fahrt, zum Beispiel im Supermarkt, im Handel und in der Industrie.",
+      "branchen": ["Industrie und Logistik", "Handel", "Autohaus", "Gebäudedienstleister"],
+      "seite": "systeme-and-loesungen/gausium-mira/",
+      "bild": "assets/img/products/gausium-mira/card.jpg",
+      "datenblatt": "assets/datenblaetter/gausium-mira.pdf",
+      "varianten": [
+        {
+          "id": "mira",
+          "name": "Mira",
+          "kennzahlen": [
+            {"label": "Flächenleistung praktisch", "wert": "500 bis 800 m²/h"},
+            {"label": "Passierbreite", "wert": "660 mm"},
+            {"label": "Laufzeit Schrubben", "wert": "bis 4,4 h"}
+          ]
+        }
+      ],
+      "zubehoer": {
+        "empfohlen": ["Workstation"],
+        "alternativ": []
+      }
+    },
+    {
+      "slug": "gausium-marvel",
+      "hersteller": "Gausium",
+      "name": "Marvel",
+      "bereich": "Reinigung",
+      "kategorie": "kombiniert",
+      "einsatz": "Reinigt sehr große Flächen in Industrie, Logistik und Großhandel. Kehrt, schrubbt und wischt Staub.",
+      "branchen": ["Industrie und Logistik", "Handel", "Gebäudedienstleister"],
+      "seite": "systeme-and-loesungen/gausium-marvel/",
+      "bild": "assets/img/products/gausium-marvel/card.jpg",
+      "datenblatt": "assets/datenblaetter/gausium-marvel.pdf",
+      "varianten": [
+        {
+          "id": "marvel",
+          "name": "Marvel",
+          "kennzahlen": [
+            {"label": "Flächenleistung praktisch", "wert": "1.000 bis 1.500 m²/h"},
+            {"label": "Frischwasser", "wert": "80 Liter"},
+            {"label": "Laufzeit Schrubben", "wert": "ca. 7 h"}
+          ]
+        }
+      ],
+      "zubehoer": {
+        "empfohlen": ["Workstation"],
+        "alternativ": []
+      }
+    },
+    {
+      "slug": "gausium-phantas",
+      "hersteller": "Gausium",
+      "name": "Phantas",
+      "bereich": "Reinigung",
+      "kategorie": "Saugen und Wischen",
+      "einsatz": "Reinigt kleine und mittlere Flächen mit Saugen, Kehren, Schrubben und Staubwischen.",
+      "branchen": ["Fitness und Freizeit", "Gebäudedienstleister", "Gastronomie und Hotel", "Pflege", "Handel"],
+      "seite": "systeme-and-loesungen/gausium-phantas/",
+      "bild": "assets/img/products/gausium-phantas/card.jpg",
+      "datenblatt": "assets/datenblaetter/gausium-phantas.pdf",
+      "varianten": [
+        {
+          "id": "phantas",
+          "name": "Phantas",
+          "kennzahlen": [
+            {"label": "Arbeitsbreite", "wert": "410 mm"},
+            {"label": "Anpressdruck", "wert": "6 kg"},
+            {"label": "Gang mindestens", "wert": "600 mm"}
+          ]
+        },
+        {
+          "id": "phantas-extra",
+          "name": "Phantas Extra",
+          "zusatz": "mit Leisemodus",
+          "kennzahlen": [
+            {"label": "Arbeitsbreite", "wert": "465 mm"},
+            {"label": "Anpressdruck", "wert": "10 kg"},
+            {"label": "Gang mindestens", "wert": "650 mm"}
+          ]
+        }
+      ],
+      "zubehoer": {
+        "empfohlen": ["Workstation"],
+        "alternativ": ["Ladestation"]
+      }
+    },
+    {
+      "slug": "gausium-omnie",
+      "hersteller": "Gausium",
+      "name": "Omnie",
+      "bereich": "Reinigung",
+      "kategorie": "kombiniert",
+      "einsatz": "Reinigungsroboter von Gausium. Einsatz und Eignung klären wir in der Machbarkeitsanalyse.",
+      "branchen": [],
+      "seite": null,
+      "bild": null,
+      "datenblatt": "assets/datenblaetter/gausium-omnie.pdf",
+      "varianten": [
+        {"id": "omnie", "name": "Omnie", "kennzahlen": []}
+      ],
+      "zubehoer": {
+        "empfohlen": ["Workstation"],
+        "alternativ": []
+      }
+    },
+    {
+      "slug": "kleenbot-c30",
+      "hersteller": "KEENON",
+      "name": "KLEENBOT C30",
+      "bereich": "Reinigung",
+      "kategorie": "Kehren",
+      "einsatz": "Trockenreinigung im gewerblichen Alltag, zum Beispiel in Hotel, Büro und Handel.",
+      "branchen": ["Gastronomie und Hotel", "Handel", "Pflege"],
+      "seite": "systeme-and-loesungen/kleenbot-c30/",
+      "bild": "assets/img/products/kleenbot-c30/hero.jpg",
+      "datenblatt": "assets/datenblaetter/kleenbot-c30.pdf",
+      "varianten": [
+        {
+          "id": "c30",
+          "name": "KLEENBOT C30",
+          "kennzahlen": [
+            {"label": "Reinigungsbreite", "wert": "61 cm"},
+            {"label": "Flächenleistung", "wert": "600 m²/h"},
+            {"label": "Laufzeit", "wert": "bis 10 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "kleenbot-c40",
+      "hersteller": "KEENON",
+      "name": "KLEENBOT C40",
+      "bereich": "Reinigung",
+      "kategorie": "Schrubben",
+      "einsatz": "Schrubbt und wischt Staub auf mittleren Flächen, zum Beispiel im Fitnessstudio, im Autohaus und im Foyer.",
+      "branchen": ["Fitness und Freizeit", "Autohaus", "Gebäudedienstleister", "Gastronomie und Hotel", "Pflege", "Handel"],
+      "seite": "systeme-and-loesungen/kleenbot-c40/",
+      "bild": "assets/img/products/kleenbot-c40/hero.jpg",
+      "datenblatt": "assets/datenblaetter/kleenbot-c40.pdf",
+      "varianten": [
+        {
+          "id": "c40-ladestation",
+          "name": "KLEENBOT C40 mit Ladestation",
+          "kennzahlen": [
+            {"label": "Flächenleistung", "wert": "1.100 m²/h"},
+            {"label": "Reinigungsbreite", "wert": "40 bis 56 cm"},
+            {"label": "Laufzeit Schrubben", "wert": "5 h"}
+          ]
+        },
+        {
+          "id": "c40-workstation",
+          "name": "KLEENBOT C40 inkl. Workstation",
+          "kennzahlen": [
+            {"label": "Flächenleistung", "wert": "1.100 m²/h"},
+            {"label": "Reinigungsbreite", "wert": "40 bis 56 cm"},
+            {"label": "Laufzeit Schrubben", "wert": "5 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "kleenbot-c55",
+      "hersteller": "KEENON",
+      "name": "KLEENBOT C55",
+      "bereich": "Reinigung",
+      "kategorie": "kombiniert",
+      "einsatz": "Kehren, Nassreinigung und Staubwischen auf mittleren und großen Flächen.",
+      "branchen": ["Industrie und Logistik", "Handel", "Gebäudedienstleister"],
+      "seite": "systeme-and-loesungen/kleenbot-c55/",
+      "bild": "assets/img/products/kleenbot-c55/hero.jpg",
+      "datenblatt": "assets/datenblaetter/kleenbot-c55.pdf",
+      "varianten": [
+        {
+          "id": "c55",
+          "name": "KLEENBOT C55",
+          "kennzahlen": [
+            {"label": "Flächenleistung", "wert": "bis 2.376 m²/h"},
+            {"label": "Frischwasser", "wert": "60 Liter"},
+            {"label": "Betriebsdauer", "wert": "5 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "dinerbot-t3",
+      "hersteller": "KEENON",
+      "name": "DINERBOT T3",
+      "bereich": "Service",
+      "kategorie": "Servieren",
+      "einsatz": "Liefert in einer geschlossenen Kabine mit automatischen Türen, zum Beispiel in Hotel und Gastronomie.",
+      "branchen": ["Gastronomie und Hotel", "Pflege"],
+      "seite": "systeme-and-loesungen/dinerbot-t3/",
+      "bild": "assets/img/products/dinerbot-t3/hero.jpg",
+      "datenblatt": "assets/datenblaetter/dinerbot-t3.pdf",
+      "varianten": [
+        {
+          "id": "t3",
+          "name": "DINERBOT T3",
+          "kennzahlen": [
+            {"label": "Kabine", "wert": "180 l"},
+            {"label": "Zuladung", "wert": "max. 40 kg"},
+            {"label": "Laufzeit", "wert": "bis 12 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "dinerbot-t8",
+      "hersteller": "KEENON",
+      "name": "DINERBOT T8",
+      "bereich": "Service",
+      "kategorie": "Servieren",
+      "einsatz": "Kompakter Servierroboter für schmale Wege mit drei Tabletts.",
+      "branchen": ["Gastronomie und Hotel"],
+      "seite": "systeme-and-loesungen/dinerbot-t8/",
+      "bild": "assets/img/products/dinerbot-t8/hero.jpg",
+      "datenblatt": "assets/datenblaetter/dinerbot-t8.pdf",
+      "varianten": [
+        {
+          "id": "t8",
+          "name": "DINERBOT T8",
+          "kennzahlen": [
+            {"label": "Durchgang mindestens", "wert": "55 cm"},
+            {"label": "Zuladung", "wert": "max. 20 kg"},
+            {"label": "Laufzeit", "wert": "bis 15 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "dinerbot-t9",
+      "hersteller": "KEENON",
+      "name": "DINERBOT T9",
+      "bereich": "Service",
+      "kategorie": "Servieren",
+      "einsatz": "Liefert und räumt ab im Restaurant und Hotel. Das Team bleibt beim Gast.",
+      "branchen": ["Gastronomie und Hotel"],
+      "seite": "systeme-and-loesungen/dinerbot-t9/",
+      "bild": "assets/img/products/dinerbot-t9/hero.jpg",
+      "datenblatt": "assets/datenblaetter/dinerbot-t9.pdf",
+      "varianten": [
+        {
+          "id": "t9",
+          "name": "DINERBOT T9",
+          "kennzahlen": [
+            {"label": "Zuladung", "wert": "40 kg"},
+            {"label": "Durchfahrt mindestens", "wert": "70 cm"},
+            {"label": "Laufzeit", "wert": "bis 18 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "dinerbot-t10",
+      "hersteller": "KEENON",
+      "name": "MARKETING BOT T10",
+      "bereich": "Service",
+      "kategorie": "Marketing und Empfang",
+      "einsatz": "Begrüßt, begleitet und zeigt Ihre Bilder und Videos auf einem großen Werbebildschirm.",
+      "branchen": ["Handel", "Autohaus", "Fitness und Freizeit", "Gastronomie und Hotel"],
+      "seite": "systeme-and-loesungen/dinerbot-t10/",
+      "bild": "assets/img/products/dinerbot-t10/hero.jpg",
+      "datenblatt": "assets/datenblaetter/dinerbot-t10.pdf",
+      "varianten": [
+        {
+          "id": "t10",
+          "name": "MARKETING BOT T10",
+          "kennzahlen": [
+            {"label": "Werbebildschirm", "wert": "23,8 Zoll"},
+            {"label": "Zuladung", "wert": "40 kg"},
+            {"label": "Laufzeit", "wert": "bis 8 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "dinerbot-t11",
+      "hersteller": "KEENON",
+      "name": "DINERBOT T11",
+      "bereich": "Service",
+      "kategorie": "Marketing und Empfang",
+      "einsatz": "Schmaler Roboter mit Werbedisplay für Empfang, Wegweiser und Service.",
+      "branchen": ["Handel", "Gastronomie und Hotel"],
+      "seite": "systeme-and-loesungen/dinerbot-t11/",
+      "bild": "assets/img/products/dinerbot-t11/hero.jpg",
+      "datenblatt": "assets/datenblaetter/dinerbot-t11.pdf",
+      "varianten": [
+        {
+          "id": "t11",
+          "name": "DINERBOT T11",
+          "kennzahlen": [
+            {"label": "Werbedisplay", "wert": "18,5 Zoll"},
+            {"label": "Durchfahrt mindestens", "wert": "49 cm"},
+            {"label": "Laufzeit", "wert": "bis 13,5 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "butlerbot-w3",
+      "hersteller": "KEENON",
+      "name": "BUTLERBOT W3",
+      "bereich": "Service",
+      "kategorie": "Hotel",
+      "einsatz": "Diskrete Etagenlieferung mit Aufzugsteuerung für Hotel und Pflege.",
+      "branchen": ["Gastronomie und Hotel", "Pflege"],
+      "seite": "systeme-and-loesungen/butlerbot-w3/",
+      "bild": "assets/img/products/butlerbot-w3/hero.jpg",
+      "datenblatt": "assets/datenblaetter/butlerbot-w3.pdf",
+      "varianten": [
+        {
+          "id": "w3",
+          "name": "BUTLERBOT W3",
+          "kennzahlen": [
+            {"label": "Zuladung", "wert": "20 kg"},
+            {"label": "Durchfahrt mindestens", "wert": "70 cm"},
+            {"label": "Laufzeit", "wert": "bis 12 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": ["Aufzugsanbindung"], "alternativ": []}
+    },
+    {
+      "slug": "transportroboter-s100",
+      "hersteller": "KEENON",
+      "name": "KEENON S100",
+      "bereich": "Service",
+      "kategorie": "Transport",
+      "einsatz": "Innerbetriebliche Transporte in Lager, Produktion und Klinik.",
+      "branchen": ["Industrie und Logistik", "Pflege"],
+      "seite": "systeme-and-loesungen/transportroboter-s100/",
+      "bild": "assets/img/products/transportroboter-s100/hero.jpg",
+      "datenblatt": "assets/datenblaetter/transportroboter-s100.pdf",
+      "varianten": [
+        {
+          "id": "s100",
+          "name": "KEENON S100",
+          "kennzahlen": [
+            {"label": "Traglast", "wert": "100 kg"},
+            {"label": "Geschwindigkeit", "wert": "1 m/s"},
+            {"label": "Laufzeit", "wert": "bis 8 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    },
+    {
+      "slug": "transportroboter-s300",
+      "hersteller": "KEENON",
+      "name": "KEENON S300",
+      "bereich": "Service",
+      "kategorie": "Transport",
+      "einsatz": "Schwerlasttransport mit Hebesystem für Lager und Produktion.",
+      "branchen": ["Industrie und Logistik"],
+      "seite": "systeme-and-loesungen/transportroboter-s300/",
+      "bild": "assets/img/products/transportroboter-s300/hero.jpg",
+      "datenblatt": "assets/datenblaetter/transportroboter-s300.pdf",
+      "varianten": [
+        {
+          "id": "s300",
+          "name": "KEENON S300",
+          "kennzahlen": [
+            {"label": "Traglast", "wert": "300 kg"},
+            {"label": "Ladezeit", "wert": "2,5 h"},
+            {"label": "Laufzeit", "wert": "bis 8 h"}
+          ]
+        }
+      ],
+      "zubehoer": {"empfohlen": [], "alternativ": []}
+    }
+  ]
+}
