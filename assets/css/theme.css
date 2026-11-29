@@ -227,3 +227,11 @@ body section.flaechen-box { padding: 48px 0 0; }
 .ah-box { background: var(--sx-bg-soft); border-radius: var(--radius-lg); padding: 26px 28px; }
 .ah-box h3 { margin: 0 0 10px; font-size: 19px; }
 .ah-box p { margin: 0; line-height: 1.6; }
+.vergleich-table { min-width: 900px; font-size: 13.5px; }
+.vergleich-table thead th a { color: #fff; text-decoration: none; }
+.vergleich-table thead th a:hover { color: var(--sx-cyan); }
+.vergleich-table tbody th { min-width: 140px; font-weight: 700; color: var(--sx-navy); }
+.vergleich-table td { min-width: 0; padding: 12px 10px; }
+.vergleich-table .row-price td strong { font-family: var(--font-head); color: var(--sx-navy); }
+.vergleich-table thead th { white-space: normal; }
+.vergleich-table { min-width: 860px; }

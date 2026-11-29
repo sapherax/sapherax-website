@@ -174,7 +174,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129n"
+THEME_VERSION = "20261129q"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -352,9 +352,20 @@ def rkarten_html(rel):
     return '<!--rkarten--><div class="grid grid-products rk-grid">' + "".join(cards) + '</div><!--/rkarten-->'
 
 
+def _tabellen_modelle():
+    d = load_clean()
+    by_id = {m["id"]: m for m in d["modelle"]}
+    out = []
+    for i in d["tabellen_reihenfolge"]:
+        m = dict(by_id[i])
+        m.update(m.get("tabelle", {}))
+        out.append(m)
+    return out
+
+
 def auswahl_html():
     d = load_clean()
-    ms = d["modelle"]
+    ms = _tabellen_modelle()
     dots = {3: "●●●", 2: "●●", 1: "●"}
     head = "".join(f'<th scope="col">{m["kurz"]}</th>' for m in ms)
     body = ""
@@ -367,21 +378,26 @@ def auswahl_html():
 
 
 def vergleich_html(rel):
-    d = load_clean()
-    cols = [("Funktionen", "funktionen"), ("Flächenleistung theoretisch", "leistung_theoretisch"),
-            ("Flächenleistung real", "leistung_real"), ("Fläche pro Akkuladung", "flaeche_ladung"),
-            ("Schmalster Gang", "gang"), ("Laufzeit", "laufzeit"), ("Ladezeit", "ladezeit"),
-            ("Einsatzort", "einsatzort"), ("Einsatzbereiche", "einsatz")]
-    head = '<th scope="col">Modell</th>' + "".join(f'<th scope="col">{c}</th>' for c, _ in cols) + '<th scope="col">Preis netto</th>'
-    body = ""
+    ms = _tabellen_modelle()
     prices = load_prices()["modelle"]
-    for m in d["modelle"]:
-        v = next(x for x in prices[m["preis"][0]]["varianten"] if x["id"] == m["preis"][1])
-        kauf, lease = fmt_eur(v["kauf_netto"]), fmt_eur(v["leasing_ab_monat_netto"])
-        price = (f'{kauf}<br><small>Leasing ab {lease} pro Monat</small>' if kauf else "auf Anfrage")
-        cells = "".join(f'<td>{m[k]}</td>' for _, k in cols)
-        body += (f'<tr><th scope="row"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["name"]}</a></th>'
-                 f'{cells}<td class="nowrap">{price}</td></tr>')
+    rows = [("Einsatzbereiche", "einsatz"), ("Funktionen", "funktionen"), ("Flächenleistung theoretisch", "leistung_theoretisch"),
+            ("Flächenleistung real", "leistung_real"), ("Fläche pro Akkuladung", "flaeche_ladung"),
+            ("Schmalster Gang", "gang"), ("Laufzeit", "laufzeit"), ("Ladezeit", "ladezeit"), ("Einsatzort", "einsatzort")]
+    head = '<th scope="col">Daten</th>' + "".join(
+        f'<th scope="col"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["kurz"]}</a></th>' for m in ms)
+    body = ""
+    for label, key in rows:
+        body += f'<tr><th scope="row">{label}</th>' + "".join(f'<td>{m[key]}</td>' for m in ms) + '</tr>'
+
+    def price_cell(m):
+        parts = []
+        for slug, vid in m.get("preise", [m["preis"]]):
+            v = next(x for x in prices[slug]["varianten"] if x["id"] == vid)
+            kauf, lease = fmt_eur(v["kauf_netto"]), fmt_eur(v["leasing_ab_monat_netto"])
+            name = f'{v["name"].split(" (")[0]}: ' if m.get("preise") else ""
+            parts.append(f'{name}<strong>{kauf}</strong><br><small>Leasing ab {lease} pro Monat</small>' if kauf else f'{name}auf Anfrage')
+        return "<br>".join(parts)
+    body += '<tr class="row-price"><th scope="row">Preis netto</th>' + "".join(f'<td>{price_cell(m)}</td>' for m in ms) + '</tr>'
     return ('<!--vergleich--><div class="table-scroll"><table class="sx-table vergleich-table">'
             f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div><!--/vergleich-->')
 
