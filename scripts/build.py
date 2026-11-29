@@ -98,7 +98,7 @@ def header_html(rel, active):
         f'<span class="submenu-label">Transportieren</span>' + mega_items(rel, TRANSPORT_MENU) +
         f'</div>'
         '</div></div>\n'
-        f'      <div class="has-submenu"><a href="{rel}einsatzbereiche-1/index.html"{cls("einsatzbereiche")}>Einsatzbereiche</a><div class="submenu"><a href="{rel}einsatzbereiche-1/industrie/index.html">Industrie und Logistik</a><a href="{rel}einsatzbereiche-1/handel/index.html">Handel</a><a href="{rel}einsatzbereiche-1/autohaus/index.html">Autohaus</a><a href="{rel}einsatzbereiche-1/fitness/index.html">Fitness und Freizeit</a><a href="{rel}einsatzbereiche-1/reinigung/index.html">Reinigung und Gebäudedienstleister</a><a href="{rel}einsatzbereiche-1/gastronomie/index.html">Gastronomie</a><a href="{rel}einsatzbereiche-1/hotellerie/index.html">Hotellerie</a><a href="{rel}einsatzbereiche-1/pflege/index.html">Pflege</a><a href="{rel}einsatzbereiche-1/transportieren/index.html">Transport &amp; Logistik</a></div></div>\n'
+        f'      <div class="has-submenu"><a href="{rel}einsatzbereiche-1/index.html"{cls("einsatzbereiche")}>Einsatzbereiche</a><div class="submenu"><a href="{rel}einsatzbereiche-1/industrie/index.html">Industrie und Logistik</a><a href="{rel}einsatzbereiche-1/handel/index.html">Einzelhandel und Baumarkt</a><a href="{rel}einsatzbereiche-1/autohaus/index.html">Autohaus</a><a href="{rel}einsatzbereiche-1/fitness/index.html">Fitness und Freizeit</a><a href="{rel}einsatzbereiche-1/reinigung/index.html">Reinigung und Gebäudedienstleister</a><a href="{rel}einsatzbereiche-1/gastronomie/index.html">Gastronomie</a><a href="{rel}einsatzbereiche-1/hotellerie/index.html">Hotellerie</a><a href="{rel}einsatzbereiche-1/pflege/index.html">Pflege</a><a href="{rel}einsatzbereiche-1/transportieren/index.html">Transport &amp; Logistik</a></div></div>\n'
         f'      <div class="has-submenu"><a href="{rel}service/index.html"{cls("service")}>Leistungen</a><div class="submenu"><a href="{rel}kontakt/termin/index.html">Machbarkeitsanalyse</a><a href="{rel}service/projekt-und-service/index.html">Projekt und Service</a><a href="{rel}service/integrationen/index.html">Integrationen</a><a href="{rel}roi-rechner/index.html">ROI-Rechner</a><a href="{rel}faq/index.html">FAQ</a><a href="{rel}wissen/index.html">Wissen</a></div></div>\n'
         f'      <a href="{rel}unternehmen/referenzen/index.html"{cls("referenzen")}>Referenzen</a>\n'
         f'      <div class="has-submenu"><a href="{rel}unternehmen/index.html"{cls("unternehmen")}>Unternehmen</a><div class="submenu"><a href="{rel}unternehmen/ansprechpartner/index.html">Ansprechpartner</a><a href="{rel}unternehmen/jobs/index.html">Jobs</a><a href="{rel}kontakt/index.html">Kontakt</a></div></div>\n'
@@ -121,7 +121,7 @@ def footer_html(rel):
         '    <div class="footer-col">\n'
         '      <div class="footer-title">Einsatzbereiche</div>\n'
         f'      <a href="{rel}einsatzbereiche-1/industrie/index.html">Industrie und Logistik</a>\n'
-        f'      <a href="{rel}einsatzbereiche-1/handel/index.html">Handel</a>\n'
+        f'      <a href="{rel}einsatzbereiche-1/handel/index.html">Einzelhandel und Baumarkt</a>\n'
         f'      <a href="{rel}einsatzbereiche-1/autohaus/index.html">Autohaus</a>\n'
         f'      <a href="{rel}einsatzbereiche-1/fitness/index.html">Fitness und Freizeit</a>\n'
         f'      <a href="{rel}einsatzbereiche-1/reinigung/index.html">Reinigung und Gebäudedienstleister</a>\n'

@@ -11,7 +11,7 @@
   - [Fitness und Freizeit](https://www.sapherax.com/einsatzbereiche-1/fitness/): Trainingsflächen mit KEENON KLEENBOT C30, C40 und Gausium Phantas
   - [Gastronomie](https://www.sapherax.com/einsatzbereiche-1/gastronomie/)
   - [Hotellerie](https://www.sapherax.com/einsatzbereiche-1/hotellerie/)
-  - [Handel](https://www.sapherax.com/einsatzbereiche-1/handel/): Bodenreinigung für Supermarkt, Bau- und Gartenmarkt sowie Marketing und Infopoint
+  - [Einzelhandel, Supermarkt und Baumarkt](https://www.sapherax.com/einsatzbereiche-1/handel/): zuerst Bodenreinigung mit KEENON KLEENBOT C40, Gausium Mira, Marvel und Beetle 2.0, dazu Marketing und Infopoint mit dem MARKETING BOT T10
   - [Pflege](https://www.sapherax.com/einsatzbereiche-1/pflege/)
   - [Reinigung](https://www.sapherax.com/einsatzbereiche-1/reinigung/)
   - [Transport & Logistik](https://www.sapherax.com/einsatzbereiche-1/transportieren/)
