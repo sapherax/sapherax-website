@@ -14,6 +14,7 @@
   - [Transport & Logistik](https://www.sapherax.com/einsatzbereiche-1/transportieren/)
   - Weitere Einsatzbereiche ohne eigene Seite: Facility Management, Krankenhaus und Klinik, Arztpraxis und Therapie, Kantine und Catering, Supermarkt und Lebensmittelhandel, Autohaus, Fitnessstudio, Büro und Verwaltung, Schule, Akademie und Bildung, Messe und Events, Freizeit, Museum und Kino, Industrie und Produktion
 - [Systeme & Lösungen](https://www.sapherax.com/systeme-and-loesungen/): Produktübersicht mit Robotern von KEENON und Reinigungsrobotern von Gausium (Serviceroboter, Reinigungsroboter, Transportroboter), mit Auswahlhilfe für Reinigungsroboter. Jede Produktseite enthält häufige Fragen mit Antworten (FAQ).
+  - [Reinigungsroboter im Vergleich](https://www.sapherax.com/systeme-and-loesungen/reinigung/) - alle Reinigungsroboter mit Flächenleistung in m² pro Stunde, schmalstem Gang, Bodenbelägen, Laufzeit, Ladezeit und Preis, dazu eine Auswahlhilfe nach Fläche (bis 3.000, 3.000 bis 8.000, über 8.000 m²), Verschmutzung und Gangbreite
   - [DINERBOT T3](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t3/) - Lieferroboter mit geschlossener Kabine
   - [DINERBOT T8](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t8/) - kompakter Lieferroboter für schmale Wege
   - [DINERBOT T10](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t10/) - Servier- und Lieferroboter, intern auch "Sara" genannt

@@ -88,7 +88,8 @@ def header_html(rel, active):
         f'      <div class="has-submenu"><a href="{rel}index.html"{cls("home")}>Home</a><div class="submenu"><a href="{rel}index.html#angebot">Unser Angebot für Sie</a><a href="{rel}index.html#loesungen">Unsere Lösungen im Überblick</a><a href="{rel}index.html#branchen">Lösungen nach Branche</a><a href="{rel}index.html#marketing">Marketing und Aufmerksamkeit</a><a href="{rel}index.html#gebaeudedienstleister">Angebot für Gebäudedienstleister</a><a href="{rel}index.html#referenzprojekte">Referenzprojekte</a><a href="{rel}index.html#praxis">Robotik in der Praxis</a><a href="{rel}index.html#ablauf">So arbeiten wir</a></div></div>\n'
         f'      <div class="has-submenu"><a href="{rel}systeme-and-loesungen/index.html"{cls("systeme")}>Systeme &amp; Lösungen</a><div class="submenu submenu-mega">'
         f'<div class="submenu-col"><span class="submenu-label">Flächenreinigung</span>'
-        f'<a href="{rel}systeme-and-loesungen/index.html#reinigen">Übersicht</a>'
+        f'<a href="{rel}systeme-and-loesungen/reinigung/index.html">Übersicht</a>'
+        f'<a href="{rel}systeme-and-loesungen/reinigung/index.html#auswahlhilfe">Auswahlhilfe</a>'
         + mega_items(rel, CLEANING_MENU) +
         f'</div><div class="submenu-col">'
         f'<span class="submenu-label">Gastronomie</span>' + mega_items(rel, GASTRO_MENU) +
@@ -173,7 +174,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129m"
+THEME_VERSION = "20261129n"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -275,6 +276,116 @@ def pricecard_html(slug, variant=None):
     return f'<!--pricecard:{tag}--><span class="price-card">{inner}</span><!--/pricecard-->'
 
 
+# Flaechenangaben Reinigungsroboter (Konzept Abschnitt 5 und 6): ausschliesslich aus data/reinigung.json.
+# Marker:
+#   <!--flaechen--><!--/flaechen-->              Box "Flaechen auf einen Blick" auf der Modellseite
+#   <!--rkarten--><!--/rkarten-->                Modellkarten auf der Uebersicht Reinigungsroboter
+#   <!--auswahltabelle--><!--/auswahltabelle-->  Auswahlhilfe wie in der Industrie Broschuere
+#   <!--vergleich--><!--/vergleich-->            Gegenueberstellung der Daten
+CLEAN_FILE = os.path.join(REPO, "data", "reinigung.json")
+FLAECHEN_RE = re.compile(r'<!--flaechen-->.*?<!--/flaechen-->', re.S)
+RKARTEN_RE = re.compile(r'<!--rkarten-->.*?<!--/rkarten-->', re.S)
+AUSWAHL_RE = re.compile(r'<!--auswahltabelle-->.*?<!--/auswahltabelle-->', re.S)
+VERGLEICH_RE = re.compile(r'<!--vergleich-->.*?<!--/vergleich-->', re.S)
+_CLEAN = None
+
+
+def load_clean():
+    global _CLEAN
+    if _CLEAN is None:
+        with open(CLEAN_FILE, encoding="utf-8") as f:
+            _CLEAN = json.load(f)
+    return _CLEAN
+
+
+def _klassen_text(m):
+    names = {k["id"]: k["name"] for k in load_clean()["klassen"]}
+    return ", ".join(names[k] for k in m["klassen"])
+
+
+def _real_label(m):
+    return {"hersteller": "praktisch laut Hersteller", "richtwert": "Richtwert SapheraX"}.get(m["real_quelle"], "")
+
+
+def flaechen_html(slug, rel):
+    ms = [m for m in load_clean()["modelle"] if m["seite"] == slug]
+    if not ms:
+        return "<!--flaechen--><!--/flaechen-->"
+    cols = []
+    for m in ms:
+        real = m["leistung_real"] + (f' <small>({_real_label(m)})</small>' if _real_label(m) else "")
+        rows = [("Fläche", _klassen_text(m)), ("Flächenleistung theoretisch", m["leistung_theoretisch"]),
+                ("Flächenleistung real", real), ("Fläche pro Akkuladung", m["flaeche_ladung"]),
+                ("Schmalster Gang", m["gang"]), ("Bodenbeläge", m["boden"]), ("Reinigungsart", m["funktionen"]),
+                ("Einsatzort", m["einsatzort"])]
+        title = f'<h3>{m["name"]}</h3>' if len(ms) > 1 else ""
+        cols.append('<div class="fl-col">' + title + '<dl>' + "".join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in rows) + '</dl></div>')
+    note = load_clean()["richtwert_hinweis"] if any(m["real_quelle"] == "richtwert" for m in ms) else ""
+    return ('<!--flaechen--><section class="flaechen-box"><div class="wrap"><div class="fl-card">'
+            '<h2>Flächen auf einen Blick</h2>'
+            f'<div class="fl-grid fl-grid-{len(ms)}">{"".join(cols)}</div>'
+            + (f'<p class="fl-note">{note}</p>' if note else "")
+            + f'<p class="fl-link"><a href="{rel}systeme-and-loesungen/reinigung/index.html">Alle Reinigungsroboter vergleichen und Auswahlhilfe &rarr;</a></p>'
+            '</div></div></section><!--/flaechen-->')
+
+
+def _model_img(m):
+    for n in ("card.jpg", "hero.jpg"):
+        if os.path.exists(os.path.join(REPO, "assets", "img", "products", m["seite"], n)):
+            return f'assets/img/products/{m["seite"]}/{n}'
+    return ""
+
+
+def rkarten_html(rel):
+    order = {"bis-3000": 0, "3000-8000": 1, "ueber-8000": 2}
+    ms = sorted(load_clean()["modelle"], key=lambda m: min(order[k] for k in m["klassen"]))
+    names = {k["id"]: k["name"] for k in load_clean()["klassen"]}
+    cards = []
+    for m in ms:
+        tags = "".join(f'<span class="rk-tag">{names[k]}</span>' for k in m["klassen"])
+        price = pricecard_html(m["preis"][0], m["preis"][1])
+        cards.append(
+            f'<a class="card product-card rk-card" href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">'
+            f'<img src="{rel}{_model_img(m)}" class="hero-preview" alt="{m["name"]}" loading="lazy">'
+            f'<h3>{m["name"]}</h3><span class="rk-tags">{tags}</span>'
+            f'<p>{m["funktionen"]}. Real {m["leistung_real"]}, schmalster Gang {m["gang"]}.</p>{price}</a>')
+    return '<!--rkarten--><div class="grid grid-products rk-grid">' + "".join(cards) + '</div><!--/rkarten-->'
+
+
+def auswahl_html():
+    d = load_clean()
+    ms = d["modelle"]
+    dots = {3: "●●●", 2: "●●", 1: "●"}
+    head = "".join(f'<th scope="col">{m["kurz"]}{"<sup>*</sup>" if m["ergaenzt"] else ""}</th>' for m in ms)
+    body = ""
+    for z in d["auswahl_zeilen"]:
+        cells = "".join(f'<td class="dots-{m["auswahl"][z["id"]]}">{dots[m["auswahl"][z["id"]]]}</td>' for m in ms)
+        body += f'<tr><th scope="row">{z["name"]}</th>{cells}</tr>'
+    return ('<!--auswahltabelle--><div class="table-scroll"><table class="sx-table auswahl-table">'
+            f'<thead><tr><th scope="col">Ihre Situation</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+            '<p class="table-legend">●●● sehr gut geeignet · ●● geeignet · ● nur eingeschränkt</p><!--/auswahltabelle-->')
+
+
+def vergleich_html(rel):
+    d = load_clean()
+    cols = [("Funktionen", "funktionen"), ("Flächenleistung theoretisch", "leistung_theoretisch"),
+            ("Flächenleistung real", "leistung_real"), ("Fläche pro Akkuladung", "flaeche_ladung"),
+            ("Schmalster Gang", "gang"), ("Laufzeit", "laufzeit"), ("Ladezeit", "ladezeit"),
+            ("Einsatzort", "einsatzort"), ("Einsatzbereiche", "einsatz")]
+    head = '<th scope="col">Modell</th>' + "".join(f'<th scope="col">{c}</th>' for c, _ in cols) + '<th scope="col">Preis netto</th>'
+    body = ""
+    prices = load_prices()["modelle"]
+    for m in d["modelle"]:
+        v = next(x for x in prices[m["preis"][0]]["varianten"] if x["id"] == m["preis"][1])
+        kauf, lease = fmt_eur(v["kauf_netto"]), fmt_eur(v["leasing_ab_monat_netto"])
+        price = (f'{kauf}<br><small>Leasing ab {lease} pro Monat</small>' if kauf else "auf Anfrage")
+        cells = "".join(f'<td>{m[k]}</td>' for _, k in cols)
+        body += (f'<tr><th scope="row"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["name"]}</a></th>'
+                 f'{cells}<td class="nowrap">{price}</td></tr>')
+    return ('<!--vergleich--><div class="table-scroll"><table class="sx-table vergleich-table">'
+            f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div><!--/vergleich-->')
+
+
 def canonical_html(path_parts):
     if path_parts:
         return '<link rel="canonical" href="https://www.sapherax.com/' + "/".join(path_parts) + '/">'
@@ -309,6 +420,10 @@ def process(path, check_only):
     content = PROTO_BANNER_RE.sub("", content)
     content = PRICE_RE.sub(lambda m: price_html(slug), content, count=1)
     content = PRICECARD_RE.sub(lambda m: pricecard_html(m.group(1), m.group(2)), content)
+    content = FLAECHEN_RE.sub(lambda m: flaechen_html(slug, rel), content, count=1)
+    content = RKARTEN_RE.sub(lambda m: rkarten_html(rel), content, count=1)
+    content = AUSWAHL_RE.sub(lambda m: auswahl_html(), content, count=1)
+    content = VERGLEICH_RE.sub(lambda m: vergleich_html(rel), content, count=1)
     content = CANONICAL_RE.sub(lambda m: canonical_html(parts[:-1]), content, count=1)
 
     if content != original:

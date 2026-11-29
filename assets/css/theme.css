@@ -186,3 +186,44 @@ nav.main .submenu a.mega-item img { width: 40px; height: 40px; flex: 0 0 40px; o
 }
 .price-variant-note { margin: 2px 0 0; font-size: 14px; color: var(--sx-navy); font-weight: 700; }
 .price-card .pc-note { font-size: 13px; color: var(--text-secondary); line-height: 1.45; margin-top: 4px; }
+
+/* ---------- Schritt 5: Flächen, Auswahlhilfe, Vergleich ---------- */
+body section.flaechen-box { padding: 48px 0 0; }
+.fl-card { background: #fff; border: 1px solid var(--silver-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 28px 30px; }
+.fl-card h2 { font-size: 24px; margin: 0 0 18px; }
+.fl-card h2::after { display: none; }
+.fl-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .fl-grid-2 { grid-template-columns: 1fr 1fr; } }
+.fl-col h3 { font-size: 17px; margin: 0 0 10px; color: var(--sx-cyan-dark); }
+.fl-col dl { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 8px 16px; margin: 0; }
+.fl-grid-2 .fl-col dl { grid-template-columns: 150px 1fr; }
+.fl-col dt { font-size: 14px; color: var(--text-muted); }
+.fl-col dd { margin: 0; font-size: 15px; color: var(--sx-navy); font-weight: 700; }
+.fl-col dd small { font-weight: 400; color: var(--text-muted); }
+.fl-note { margin: 18px 0 0; font-size: 13px; color: var(--text-muted); }
+.fl-link { margin: 10px 0 0; }
+.fl-link a { font-weight: 700; }
+@media (max-width: 600px) { .fl-card { padding: 22px 18px; } .fl-col dl, .fl-grid-2 .fl-col dl { grid-template-columns: 1fr; gap: 2px; } .fl-col dd { margin-bottom: 8px; } }
+.rk-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 22px; margin: -4px 0 10px; }
+.rk-tag { font-family: var(--font-head); font-size: 11px; font-weight: 700; color: var(--sx-cyan-dark); background: var(--sx-cyan-tint); padding: 3px 9px; border-radius: 999px; }
+.rk-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 24px; border-radius: var(--radius); border: 1px solid var(--silver-line); background: #fff; }
+.sx-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sx-table th, .sx-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--silver-line); }
+.sx-table thead th { background: var(--sx-navy); color: #fff; font-family: var(--font-head); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.sx-table thead th sup { color: var(--sx-cyan); }
+.sx-table tbody tr:nth-child(even) { background: var(--sx-bg-soft); }
+.sx-table tbody th { font-weight: 400; color: var(--text-primary); }
+.auswahl-table td { white-space: nowrap; color: var(--sx-navy); letter-spacing: .08em; }
+.auswahl-table td.dots-3 { color: var(--sx-cyan-dark); font-weight: 700; }
+.auswahl-table tbody th { min-width: 200px; }
+.vergleich-table { min-width: 1100px; }
+.vergleich-table tbody th a { font-family: var(--font-head); font-weight: 700; white-space: nowrap; }
+.vergleich-table td small { color: var(--text-muted); }
+.vergleich-table .nowrap { white-space: nowrap; }
+.table-legend { font-size: 13px; color: var(--text-muted); margin: 10px 0 0; }
+.ah-boxes { display: grid; gap: 20px; grid-template-columns: 1fr; margin-top: 32px; }
+@media (min-width: 800px) { .ah-boxes { grid-template-columns: 1fr 1fr; } }
+.ah-box { background: var(--sx-bg-soft); border-radius: var(--radius-lg); padding: 26px 28px; }
+.ah-box h3 { margin: 0 0 10px; font-size: 19px; }
+.ah-box p { margin: 0; line-height: 1.6; }

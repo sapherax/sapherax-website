@@ -1,0 +1,140 @@
+{
+  "stand": "2026-11-29",
+  "quellen": "KEENON Datenblaetter C30, C40, C55 (assets/downloads), oeffentliche Gausium Herstellerangaben, Konzept Abschnitt 7 (Phantas Extra), SapheraX Industrie Broschuere Seite 5",
+  "richtwert_hinweis": "Richtwert SapheraX: etwa 40 bis 50 Prozent der theoretischen Flächenleistung. Der reale Wert hängt von Grundriss, Hindernissen und Verschmutzung ab.",
+  "klassen": [
+    {"id": "bis-3000", "name": "bis 3.000 m²", "beispiele": "zum Beispiel Büro, Praxis, Studio, kleiner Markt, Showroom"},
+    {"id": "3000-8000", "name": "3.000 bis 8.000 m²", "beispiele": "zum Beispiel Supermarkt, Baumarkt, Produktion"},
+    {"id": "ueber-8000", "name": "über 8.000 m²", "beispiele": "zum Beispiel Lager, Logistik, große Märkte"}
+  ],
+  "auswahl_zeilen": [
+    {"id": "staub", "name": "Trockener Staub, Folien, Späne"},
+    {"id": "haftend", "name": "Haftender Schmutz, Reifenabrieb, Ölfilm"},
+    {"id": "nass", "name": "Hygiene, nass gereinigte Böden"},
+    {"id": "gang", "name": "Enge Gänge unter 85 cm"},
+    {"id": "bis-3000", "name": "Fläche bis 3.000 m²"},
+    {"id": "3000-8000", "name": "Fläche 3.000 bis 8.000 m²"},
+    {"id": "ueber-8000", "name": "Fläche über 8.000 m²"},
+    {"id": "aussen", "name": "Hof, Rampe, Ladezone (außen)"},
+    {"id": "buero", "name": "Sozialräume, Kantine, Büro"}
+  ],
+  "modelle": [
+    {
+      "id": "gausium-beetle", "seite": "gausium-beetle", "preis": ["gausium-beetle", "beetle"],
+      "name": "Gausium Beetle", "kurz": "Beetle",
+      "funktionen": "Kehren mit Absaugung, trocken",
+      "leistung_theoretisch": "bis 3.240 m²/h", "leistung_real": "etwa 1.300 bis 1.620 m²/h", "real_quelle": "richtwert",
+      "flaeche_ladung": "keine Herstellerangabe",
+      "gang": "75 cm", "boden": "Hallenböden wie Beton und Epoxid",
+      "laufzeit": "ca. 3 h", "ladezeit": "unter 2,5 h", "einsatzort": "innen",
+      "einsatz": "Lager, Logistik, Produktion",
+      "klassen": ["3000-8000", "ueber-8000"],
+      "auswahl": {"staub": 3, "haftend": 1, "nass": 1, "gang": 2, "bis-3000": 2, "3000-8000": 3, "ueber-8000": 3, "aussen": 1, "buero": 1},
+      "ergaenzt": false
+    },
+    {
+      "id": "gausium-beetle-2-0", "seite": "gausium-beetle", "preis": ["gausium-beetle", "beetle-2-0"],
+      "name": "Gausium Beetle 2.0", "kurz": "Beetle 2.0",
+      "funktionen": "Kehren mit Absaugung, trocken",
+      "leistung_theoretisch": "bis 3.240 m²/h", "leistung_real": "etwa 1.300 bis 1.620 m²/h", "real_quelle": "richtwert",
+      "flaeche_ladung": "keine Herstellerangabe",
+      "gang": "75 cm", "boden": "Hallenböden, Hof, Zufahrt, Parkhaus",
+      "laufzeit": "ca. 5 h", "ladezeit": "unter 2,5 h", "einsatzort": "innen und außen (IP54, Regensensor)",
+      "einsatz": "Lager, Logistik, Produktion, Hof und Ladezone",
+      "klassen": ["3000-8000", "ueber-8000"],
+      "auswahl": {"staub": 3, "haftend": 1, "nass": 1, "gang": 2, "bis-3000": 2, "3000-8000": 3, "ueber-8000": 3, "aussen": 3, "buero": 1},
+      "ergaenzt": true
+    },
+    {
+      "id": "gausium-mira", "seite": "gausium-mira", "preis": ["gausium-mira", "mira"],
+      "name": "Gausium Mira", "kurz": "Mira",
+      "funktionen": "Kehren, Schrubben, Staubwischen",
+      "leistung_theoretisch": "bis 2.016 m²/h (Schrubben)", "leistung_real": "500 bis 800 m²/h", "real_quelle": "hersteller",
+      "flaeche_ladung": "keine Herstellerangabe",
+      "gang": "66 cm", "boden": "Naturstein, Fliesen, PVC und Vinyl, Epoxid",
+      "laufzeit": "Schrubben bis 4,4 h, Kehren bis 8 h", "ladezeit": "2,5 h", "einsatzort": "innen",
+      "einsatz": "Supermarkt, Produktion, Baumarkt",
+      "klassen": ["bis-3000", "3000-8000"],
+      "auswahl": {"staub": 2, "haftend": 2, "nass": 3, "gang": 3, "bis-3000": 3, "3000-8000": 2, "ueber-8000": 1, "aussen": 1, "buero": 2},
+      "ergaenzt": false
+    },
+    {
+      "id": "gausium-marvel", "seite": "gausium-marvel", "preis": ["gausium-marvel", "marvel"],
+      "name": "Gausium Marvel", "kurz": "Marvel",
+      "funktionen": "Kehren, Schrubben, Staubwischen",
+      "leistung_theoretisch": "bis 3.024 m²/h (Schrubben)", "leistung_real": "1.000 bis 1.500 m²/h", "real_quelle": "hersteller",
+      "flaeche_ladung": "keine Herstellerangabe",
+      "gang": "85 cm", "boden": "Beton, Epoxid, Fliesen, Terrazzo, Naturstein, PVC und Vinyl",
+      "laufzeit": "Schrubben ca. 7 h, Kehren über 10 h", "ladezeit": "2,5 h", "einsatzort": "innen",
+      "einsatz": "Logistik, Großhandel, Einkaufscenter, Baumarkt",
+      "klassen": ["3000-8000", "ueber-8000"],
+      "auswahl": {"staub": 2, "haftend": 3, "nass": 3, "gang": 1, "bis-3000": 2, "3000-8000": 3, "ueber-8000": 3, "aussen": 1, "buero": 1},
+      "ergaenzt": false
+    },
+    {
+      "id": "kleenbot-c40", "seite": "kleenbot-c40", "preis": ["kleenbot-c40", "c40-ladestation"],
+      "name": "KLEENBOT C40", "kurz": "KLEENBOT C40",
+      "funktionen": "Kehren, Saugen, Schrubben, Staubwischen",
+      "leistung_theoretisch": "bis 1.100 m²/h", "leistung_real": "etwa 440 bis 550 m²/h", "real_quelle": "richtwert",
+      "flaeche_ladung": "bis 3.000 m² Saugen, bis 2.500 m² Schrubben",
+      "gang": "65 cm", "boden": "Hartböden, kurzfloriger Teppich bis 10 mm",
+      "laufzeit": "Schrubben bis 5 h, Saugen bis 6 h", "ladezeit": "ca. 2 h", "einsatzort": "innen",
+      "einsatz": "Fitness, Autohaus, Büro, Kantine, Hotel",
+      "klassen": ["bis-3000"],
+      "auswahl": {"staub": 1, "haftend": 2, "nass": 2, "gang": 3, "bis-3000": 3, "3000-8000": 1, "ueber-8000": 1, "aussen": 1, "buero": 3},
+      "ergaenzt": false
+    },
+    {
+      "id": "kleenbot-c30", "seite": "kleenbot-c30", "preis": ["kleenbot-c30", "c30"],
+      "name": "KLEENBOT C30", "kurz": "KLEENBOT C30",
+      "funktionen": "Kehren, Saugen, Staubwischen",
+      "leistung_theoretisch": "bis 600 m²/h", "leistung_real": "etwa 240 bis 300 m²/h", "real_quelle": "richtwert",
+      "flaeche_ladung": "bis 2.500 m²",
+      "gang": "klären wir vor Ort", "boden": "Hartböden, kurzfloriger Teppich bis 10 mm",
+      "laufzeit": "Saugen 3 bis 6 h, Staubwischen bis 10 h", "ladezeit": "5 bis 6 h", "einsatzort": "innen",
+      "einsatz": "Büro, Hotel, Praxis, Handel",
+      "klassen": ["bis-3000"],
+      "auswahl": {"staub": 2, "haftend": 1, "nass": 1, "gang": 3, "bis-3000": 2, "3000-8000": 1, "ueber-8000": 1, "aussen": 1, "buero": 3},
+      "ergaenzt": true
+    },
+    {
+      "id": "kleenbot-c55", "seite": "kleenbot-c55", "preis": ["kleenbot-c55", "c55"],
+      "name": "KLEENBOT C55", "kurz": "KLEENBOT C55",
+      "funktionen": "Kehren, Schrubben, Staub schieben",
+      "leistung_theoretisch": "bis 3.800 m²/h (mit Seitenbürste)", "leistung_real": "etwa 1.520 bis 1.900 m²/h", "real_quelle": "richtwert",
+      "flaeche_ladung": "bis 9.900 m²",
+      "gang": "95 cm", "boden": "Hartböden in Innenräumen",
+      "laufzeit": "ca. 5 h", "ladezeit": "ca. 4 h", "einsatzort": "innen",
+      "einsatz": "Supermarkt, Einkaufscenter, Produktion",
+      "klassen": ["3000-8000", "ueber-8000"],
+      "auswahl": {"staub": 2, "haftend": 2, "nass": 3, "gang": 1, "bis-3000": 1, "3000-8000": 3, "ueber-8000": 2, "aussen": 1, "buero": 1},
+      "ergaenzt": true
+    },
+    {
+      "id": "gausium-phantas", "seite": "gausium-phantas", "preis": ["gausium-phantas", "phantas"],
+      "name": "Gausium Phantas", "kurz": "Phantas",
+      "funktionen": "Saugen, Kehren, Schrubben, Staubwischen",
+      "leistung_theoretisch": "bis 1.180 m²/h (Saugen und Kehren)", "leistung_real": "etwa 470 bis 590 m²/h", "real_quelle": "richtwert",
+      "flaeche_ladung": "keine Herstellerangabe",
+      "gang": "60 cm", "boden": "Fliesen, Naturstein, PVC und Vinyl, Parkett, Epoxid, Beton, kurzfloriger Teppich",
+      "laufzeit": "Schrubben bis 4,5 h, Saugen bis 4 h", "ladezeit": "ca. 2 h", "einsatzort": "innen",
+      "einsatz": "Fitness, Hotel, Gastronomie, Pflege, Büro",
+      "klassen": ["bis-3000"],
+      "auswahl": {"staub": 2, "haftend": 1, "nass": 2, "gang": 3, "bis-3000": 3, "3000-8000": 1, "ueber-8000": 1, "aussen": 1, "buero": 3},
+      "ergaenzt": true
+    },
+    {
+      "id": "gausium-phantas-extra", "seite": "gausium-phantas", "preis": ["gausium-phantas", "phantas-extra"],
+      "name": "Gausium Phantas Extra", "kurz": "Phantas Extra",
+      "funktionen": "Saugen, Kehren, Schrubben, Staubwischen, Leisemodus",
+      "leistung_theoretisch": "keine eigene Herstellerangabe", "leistung_real": "keine eigene Herstellerangabe", "real_quelle": "keine",
+      "flaeche_ladung": "keine Herstellerangabe",
+      "gang": "65 cm", "boden": "wie Phantas, 10 statt 6 kg Anpressdruck, 465 statt 410 mm Arbeitsbreite",
+      "laufzeit": "keine eigene Herstellerangabe", "ladezeit": "keine eigene Herstellerangabe", "einsatzort": "innen",
+      "einsatz": "Fitness, Hotel, Gastronomie, Pflege, Büro",
+      "klassen": ["bis-3000"],
+      "auswahl": {"staub": 2, "haftend": 2, "nass": 2, "gang": 3, "bis-3000": 3, "3000-8000": 1, "ueber-8000": 1, "aussen": 1, "buero": 3},
+      "ergaenzt": true
+    }
+  ]
+}
