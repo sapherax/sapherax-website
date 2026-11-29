@@ -29,14 +29,15 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ACTIVE_MAP = {
-    "einsatzbereiche-1": "einsatzbereiche",
-    "systeme-and-loesungen": "systeme",
+    "systeme-and-loesungen": "roboter",
+    "einsatzbereiche-1": "branchen",
     "service": "service",
     "roi-rechner": "service",
     "faq": "service",
     "wissen": "service",
-    "unternehmen": "unternehmen",
-    "kontakt": "unternehmen",
+    "videos": "ueber",
+    "unternehmen": "ueber",
+    "kontakt": "ueber",
 }
 
 GALLERY_SLUGS = {
@@ -57,77 +58,97 @@ SOCIAL_LINKS = (
 )
 
 
+PHONE_DISPLAY = "+49 2689 9259298"
+PHONE_TEL = "+4926899259298"
+EMAIL = "info@sapherax.com"
+
+
 def header_html(rel, active):
+    """Navigation nach Konzept Abschnitt 4. Seiten aus Prompt 2 bis 4 zeigen vorerst auf bestehende Ziele."""
     def cls(key):
         return ' class="active"' if active == key else ""
 
+    r = rel
     return (
-        '<header class="site">\n'
+        '<header class="site sx-header">\n'
         '  <div class="wrap">\n'
-        f'    <a href="{rel}index.html" class="logo logo-mark"><img src="{rel}assets/img/logo/icon-96.png" alt="" class="logo-icon"><img src="{rel}assets/img/logo/wordmark.svg" alt="SapheraX" class="logo-word"></a>\n'
-        '<button class="nav-toggle" aria-label="Menü öffnen" onclick="document.querySelector(\'nav.main\').classList.toggle(\'open\')">&#9776;</button>\n'
-        '    <nav class="main">\n'
-        f'      <div class="has-submenu"><a href="{rel}index.html"{cls("home")}>Home</a><div class="submenu"><a href="{rel}index.html#angebot">Unser Angebot für Sie</a><a href="{rel}index.html#loesungen">Unsere Lösungen im Überblick</a><a href="{rel}index.html#branchen">Lösungen nach Branche</a><a href="{rel}index.html#marketing">Marketing und Aufmerksamkeit</a><a href="{rel}index.html#gebaeudedienstleister">Angebot für Gebäudedienstleister</a><a href="{rel}index.html#referenzprojekte">Referenzprojekte</a><a href="{rel}index.html#praxis">Robotik in der Praxis</a><a href="{rel}index.html#ablauf">So arbeiten wir</a></div></div>\n'
-        f'      <div class="has-submenu"><a href="{rel}einsatzbereiche-1/index.html"{cls("einsatzbereiche")}>Einsatzbereiche</a><div class="submenu"><a href="{rel}einsatzbereiche-1/gastronomie/index.html">Gastronomie</a><a href="{rel}einsatzbereiche-1/hotellerie/index.html">Hospitality / Hotels</a><a href="{rel}einsatzbereiche-1/handel/index.html">Handel &amp; Marketing</a><a href="{rel}einsatzbereiche-1/pflege/index.html">Pflege &amp; Betreuung</a><a href="{rel}einsatzbereiche-1/reinigung/index.html">Reinigung &amp; Hygiene</a><a href="{rel}einsatzbereiche-1/transportieren/index.html">Transport &amp; Logistik</a></div></div>\n'
-        f'      <div class="has-submenu"><a href="{rel}systeme-and-loesungen/index.html"{cls("systeme")}>Systeme &amp; Lösungen</a><div class="submenu">'
-        f'<span class="submenu-label">Liefern &amp; Abräumen</span><a href="{rel}systeme-and-loesungen/dinerbot-t3/index.html">DINERBOT T3</a><a href="{rel}systeme-and-loesungen/dinerbot-t8/index.html">DINERBOT T8</a><a href="{rel}systeme-and-loesungen/dinerbot-t9/index.html">DINERBOT T9</a>'
-        f'<span class="submenu-label">Präsentieren</span><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">DINERBOT T10</a><a href="{rel}systeme-and-loesungen/dinerbot-t11/index.html">DINERBOT T11</a>'
-        f'<span class="submenu-label">Reinigen</span><a href="{rel}systeme-and-loesungen/kleenbot-c30/index.html">KLEENBOT C30</a><a href="{rel}systeme-and-loesungen/kleenbot-c40/index.html">KLEENBOT C40</a><a href="{rel}systeme-and-loesungen/kleenbot-c55/index.html">KLEENBOT C55</a>'
-        f'<a href="{rel}systeme-and-loesungen/gausium-phantas/index.html">Gausium Phantas</a><a href="{rel}systeme-and-loesungen/gausium-beetle/index.html">Gausium Beetle</a><a href="{rel}systeme-and-loesungen/gausium-mira/index.html">Gausium Mira</a><a href="{rel}systeme-and-loesungen/gausium-marvel/index.html">Gausium Marvel</a>'
-        f'<span class="submenu-label">Roomservice &amp; Etagenlieferung</span><a href="{rel}systeme-and-loesungen/butlerbot-w3/index.html">BUTLERBOT W3</a>'
-        f'<span class="submenu-label">Transportieren</span><a href="{rel}systeme-and-loesungen/transportroboter-s100/index.html">Transportroboter S100</a><a href="{rel}systeme-and-loesungen/transportroboter-s300/index.html">Transportroboter S300</a>'
+        f'    <a href="{r}index.html" class="logo logo-mark" aria-label="SapheraX Startseite"><img src="{r}assets/img/logo/icon-96.png" alt="" class="logo-icon"><img src="{r}assets/img/logo/wordmark.svg" alt="SapheraX" class="logo-word"></a>\n'
+        '    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" onclick="var n=document.querySelector(\'nav.main\');n.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',n.classList.contains(\'open\'))">&#9776;</button>\n'
+        '    <nav class="main" aria-label="Hauptnavigation">\n'
+        f'      <div class="sx-nav-item has-mega"><a href="{r}systeme-and-loesungen/index.html"{cls("roboter")}>Roboter</a><div class="sx-mega sx-mega--2">'
+        f'<div><span class="sx-mega-title">Reinigungsroboter</span><a href="{r}systeme-and-loesungen/index.html#reinigen">Katalog</a><a href="{r}index.html#auswahlhilfe">Auswahlhilfe</a></div>'
+        f'<div><span class="sx-mega-title">Serviceroboter</span><a href="{r}systeme-and-loesungen/index.html#liefern-abraeumen">Servieren</a><a href="{r}systeme-and-loesungen/index.html#praesentieren">Marketing und Empfang</a><a href="{r}systeme-and-loesungen/index.html#roomservice">Hotel</a><a href="{r}systeme-and-loesungen/index.html#transportieren">Transport</a></div>'
         '</div></div>\n'
-        f'      <div class="has-submenu"><a href="{rel}service/index.html"{cls("service")}>Leistungen</a><div class="submenu"><a href="{rel}kontakt/termin/index.html">Machbarkeitsanalyse</a><a href="{rel}service/projekt-und-service/index.html">Projekt und Service</a><a href="{rel}service/integrationen/index.html">Integrationen</a><a href="{rel}roi-rechner/index.html">ROI-Rechner</a><a href="{rel}faq/index.html">FAQ</a><a href="{rel}wissen/index.html">Wissen</a></div></div>\n'
-        f'      <a href="{rel}unternehmen/referenzen/index.html"{cls("referenzen")}>Referenzen</a>\n'
-        f'      <div class="has-submenu"><a href="{rel}unternehmen/index.html"{cls("unternehmen")}>Unternehmen</a><div class="submenu"><a href="{rel}unternehmen/ansprechpartner/index.html">Ansprechpartner</a><a href="{rel}unternehmen/jobs/index.html">Jobs</a><a href="{rel}kontakt/index.html">Kontakt</a></div></div>\n'
+        f'      <div class="sx-nav-item has-mega"><a href="{r}einsatzbereiche-1/index.html"{cls("branchen")}>Branchen</a><div class="sx-mega">'
+        f'<a href="{r}index.html#industrie">Industrie und Logistik</a><a href="{r}einsatzbereiche-1/handel/index.html">Handel</a><a href="{r}einsatzbereiche-1/reinigung/index.html">Autohaus</a><a href="{r}einsatzbereiche-1/reinigung/index.html">Fitness und Freizeit</a><a href="{r}einsatzbereiche-1/reinigung/index.html#kundenobjekte">Gebäudedienstleister</a><a href="{r}einsatzbereiche-1/gastronomie/index.html">Gastronomie und Hotel</a><a href="{r}einsatzbereiche-1/pflege/index.html">Pflege</a>'
+        '</div></div>\n'
+        f'      <a href="{r}index.html#auswahlhilfe"{cls("auswahlhilfe")}>Auswahlhilfe</a>\n'
+        f'      <a href="{r}index.html#modelle"{cls("preise")}>Preise</a>\n'
+        f'      <div class="sx-nav-item has-mega"><a href="{r}service/index.html"{cls("service")}>Service</a><div class="sx-mega">'
+        f'<a href="{r}kontakt/termin/index.html">Machbarkeitsanalyse</a><a href="{r}service/projekt-und-service/index.html#einrichtung">Einrichtung</a><a href="{r}service/projekt-und-service/index.html#service">Service</a><a href="{r}kontakt/index.html">Showroom</a>'
+        '</div></div>\n'
+        f'      <div class="sx-nav-item has-mega"><a href="{r}unternehmen/index.html"{cls("ueber")}>Über uns</a><div class="sx-mega">'
+        f'<a href="{r}unternehmen/ansprechpartner/index.html">Ansprechpartner</a><a href="{r}unternehmen/referenzen/index.html">Referenzen</a><a href="{r}kontakt/index.html">Kontakt</a>'
+        '</div></div>\n'
+        f'      <a href="{r}kontakt/termin/index.html" class="sx-btn sx-btn--primary sx-nav-cta-mobile">Machbarkeitsanalyse anfragen</a>\n'
         '    </nav>\n'
-        f'    <a href="{rel}kontakt/termin/index.html" class="btn btn-primary">Beratung anfragen</a>\n'
+        f'    <a href="{r}kontakt/termin/index.html" class="sx-btn sx-btn--primary sx-cta">Machbarkeitsanalyse anfragen</a>\n'
         '  </div>\n'
         '</header>'
     )
 
 
 def footer_html(rel):
+    r = rel
     return (
-        '<footer class="site">\n'
-        '  <div class="wrap footer-grid">\n'
+        '<footer class="site sx-footer">\n'
+        '  <div class="sx-wrap sx-footer-grid">\n'
         '    <div class="footer-brand">\n'
-        f'      <div class="logo logo-mark"><img src="{rel}assets/img/logo/icon-96.png" alt="" class="logo-icon"><span class="logo-text">SapheraX</span></div>\n'
+        f'      <div class="logo logo-mark"><img src="{r}assets/img/logo/icon-96.png" alt="" class="logo-icon"><span class="logo-text">SapheraX</span></div>\n'
         '      <p>Anbieter und Integrator für Service-, Reinigungs- und Transportrobotik.</p>\n'
         f'      {SOCIAL_LINKS}\n'
         '    </div>\n'
         '    <div class="footer-col">\n'
-        '      <div class="footer-title">Einsatzbereiche</div>\n'
-        f'      <a href="{rel}einsatzbereiche-1/gastronomie/index.html">Gastronomie</a>\n'
-        f'      <a href="{rel}einsatzbereiche-1/hotellerie/index.html">Hospitality / Hotels</a>\n'
-        f'      <a href="{rel}einsatzbereiche-1/pflege/index.html">Pflege &amp; Betreuung</a>\n'
-        f'      <a href="{rel}einsatzbereiche-1/reinigung/index.html">Reinigung &amp; Hygiene</a>\n'
-        f'      <a href="{rel}einsatzbereiche-1/transportieren/index.html">Transport &amp; Logistik</a>\n'
-        f'      <a href="{rel}einsatzbereiche-1/handel/index.html">Handel &amp; Marketing</a>\n'
+        '      <div class="footer-title">Roboter</div>\n'
+        f'      <a href="{r}systeme-and-loesungen/index.html#reinigen">Reinigungsroboter</a>\n'
+        f'      <a href="{r}systeme-and-loesungen/index.html#liefern-abraeumen">Serviceroboter</a>\n'
+        f'      <a href="{r}systeme-and-loesungen/index.html#transportieren">Transportroboter</a>\n'
+        f'      <a href="{r}index.html#auswahlhilfe">Auswahlhilfe</a>\n'
+        f'      <a href="{r}index.html#modelle">Preise</a>\n'
         '    </div>\n'
         '    <div class="footer-col">\n'
-        '      <div class="footer-title">Leistungen</div>\n'
-        f'      <a href="{rel}systeme-and-loesungen/index.html">Systeme &amp; Lösungen</a>\n'
-        f'      <a href="{rel}kontakt/termin/index.html">Machbarkeitsanalyse</a>\n'
-        f'      <a href="{rel}service/projekt-und-service/index.html">Projekt und Service</a>\n'
-        f'      <a href="{rel}roi-rechner/index.html">ROI-Rechner</a>\n'
-        f'      <a href="{rel}service/integrationen/index.html">Integrationen</a>\n'
-        f'      <a href="{rel}faq/index.html">FAQ</a>\n'
-        f'      <a href="{rel}unternehmen/referenzen/index.html">Referenzen</a>\n'
+        '      <div class="footer-title">Branchen</div>\n'
+        f'      <a href="{r}index.html#industrie">Industrie und Logistik</a>\n'
+        f'      <a href="{r}einsatzbereiche-1/handel/index.html">Handel</a>\n'
+        f'      <a href="{r}einsatzbereiche-1/reinigung/index.html#kundenobjekte">Gebäudedienstleister</a>\n'
+        f'      <a href="{r}einsatzbereiche-1/gastronomie/index.html">Gastronomie</a>\n'
+        f'      <a href="{r}einsatzbereiche-1/hotellerie/index.html">Hotel</a>\n'
+        f'      <a href="{r}einsatzbereiche-1/pflege/index.html">Pflege</a>\n'
+        '    </div>\n'
+        '    <div class="footer-col">\n'
+        '      <div class="footer-title">Service</div>\n'
+        f'      <a href="{r}kontakt/termin/index.html">Machbarkeitsanalyse</a>\n'
+        f'      <a href="{r}service/projekt-und-service/index.html">Einrichtung und Service</a>\n'
+        f'      <a href="{r}service/integrationen/index.html">Integrationen</a>\n'
+        f'      <a href="{r}roi-rechner/index.html">ROI Rechner</a>\n'
+        f'      <a href="{r}faq/index.html">FAQ</a>\n'
+        f'      <a href="{r}videos/index.html">Videos</a>\n'
+        f'      <a href="{r}wissen/index.html">Wissen</a>\n'
         '    </div>\n'
         '    <div class="footer-col">\n'
         '      <div class="footer-title">Kontakt</div>\n'
-        '      <a href="mailto:info@sapherax.com">info@sapherax.com</a>\n'
-        '      <span>Showroom an der A3 zwischen Köln und Frankfurt</span>\n'
-        f'      <a href="{rel}unternehmen/ansprechpartner/index.html">Ansprechpartner</a>\n'
-        f'      <a href="{rel}unternehmen/jobs/index.html">Jobs</a>\n'
-        f'      <a href="{rel}kontakt/termin/index.html" class="btn btn-primary footer-btn">Beratung anfragen</a>\n'
+        f'      <a class="sx-contact-line" href="tel:{PHONE_TEL}"><strong>Telefon</strong>{PHONE_DISPLAY}</a>\n'
+        f'      <a class="sx-contact-line" href="mailto:{EMAIL}"><strong>E-Mail</strong>{EMAIL}</a>\n'
+        '      <span class="sx-contact-line"><strong>Showroom</strong>an der A3 zwischen Köln und Frankfurt</span>\n'
+        f'      <a href="{r}unternehmen/ansprechpartner/index.html">Ansprechpartner</a>\n'
+        f'      <a href="{r}unternehmen/referenzen/index.html">Referenzen</a>\n'
+        f'      <a href="{r}unternehmen/jobs/index.html">Jobs</a>\n'
         '    </div>\n'
         '  </div>\n'
-        '  <div class="wrap legal">\n'
+        '  <div class="sx-wrap legal">\n'
         '    <span>&copy; 2026 SapheraX Systems GmbH</span>\n'
         '    <span class="legal-links">'
-        f'<a href="{rel}kontakt/agb/index.html">AGB</a><a href="{rel}kontakt/impressum/index.html">Impressum</a><a href="{rel}kontakt/datenschutz/index.html">Datenschutz</a><a href="{rel}kontakt/bild-und-medienachweis/index.html">Bild- und Mediennachweise</a></span>\n'
+        f'<a href="{r}kontakt/agb/index.html">AGB</a><a href="{r}kontakt/impressum/index.html">Impressum</a><a href="{r}kontakt/datenschutz/index.html">Datenschutz</a><a href="{r}kontakt/bild-und-medienachweis/index.html">Bild- und Mediennachweise</a></span>\n'
         '  </div>\n'
         '</footer>'
     )
@@ -141,8 +162,8 @@ def scripts_html(rel, slug):
     return "\n".join(lines)
 
 
-HEADER_RE = re.compile(r'<header class="site">.*?</header>', re.DOTALL)
-FOOTER_RE = re.compile(r'<footer class="site">.*?</footer>', re.DOTALL)
+HEADER_RE = re.compile(r'<header class="site[^"]*">.*?</header>', re.DOTALL)
+FOOTER_RE = re.compile(r'<footer class="site[^"]*">.*?</footer>', re.DOTALL)
 SCRIPTS_RE = re.compile(
     r'(?:<script src="(?:\.\./)*assets/js/gallery\.js"[^>]*></script>\s*)?'
     r'<script src="(?:\.\./)*assets/js/consent\.js"[^>]*></script>'
@@ -150,48 +171,137 @@ SCRIPTS_RE = re.compile(
 HERO_RE = re.compile(r'(<section class="hero[^"]*"[^>]*>\n)(?:[ \t]*<a href="[^"]*" class="hero-brand">.*?</a>\n)?')
 PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re.DOTALL)
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
-STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?')
+STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/sx\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
+SX_VERSION = "20261129e"
 
-# Preise auf Produktseiten: erst nach Freigabe durch Jochen auf True setzen.
-# Die Preisdatei liegt bewusst ausserhalb des Repos (Ordner "Preisliste fuer Webshop").
-PRICES_LIVE = False
-PRICES_FILE = os.path.join(REPO, "..", "..", "Preisliste f\u00fcr Webshop", "prices.json")
-PRICE_RE = re.compile(r'<!--price-->.*?<!--/price-->', re.S)
+# Preise kommen ausschliesslich aus data/preise.json (Quelle: Tabelle 5.3 im Konzept).
+# Es wird nichts berechnet. Angezeigt wird netto zzgl. MwSt. (Schalter "mwst_anzeige").
+# Marker im HTML:  <!--price:slug--><!--/price-->       Preisbox
+#                  <!--model:slug--><!--/model-->       Modellkarte mit Kennzahlen und Preisbox
+#                  <!--modelmini:slug[:variante]--><!--/modelmini-->  kleine Modellkarte mit Kaufpreis
+DATA_DIR = os.path.join(REPO, "data")
+OLD_PRICE_RE = re.compile(r'<!--price-->.*?<!--/price-->', re.S)
+PRICE_RE = re.compile(r'<!--price:([a-z0-9-]+)-->.*?<!--/price-->', re.S)
+MODEL_RE = re.compile(r'<!--model:([a-z0-9-]+)-->.*?<!--/model-->', re.S)
+MINI_RE = re.compile(r'<!--modelmini:([a-z0-9-]+)(?::([a-z0-9-]+))?-->.*?<!--/modelmini-->', re.S)
+_DATA = {}
+
+
+def load_data(name):
+    if name not in _DATA:
+        with open(os.path.join(DATA_DIR, name), encoding="utf-8") as f:
+            _DATA[name] = json.load(f)
+    return _DATA[name]
 
 
 def fmt_eur(v):
-    v = round(v + 1e-9, 2)
-    s = f"{v:,.0f}" if abs(v - round(v)) < 0.005 else f"{v:,.2f}"
-    return s.replace(",", "X").replace(".", ",").replace("X", ".") + "\u00a0\u20ac"
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    s = f"{v:,.0f}" if float(v).is_integer() else f"{v:,.2f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".") + " €"
 
 
-MWST = 1.19
-
-
-def _price_lines(p):
-    if p.get("angebot"):
-        label, net = "Angebotspreis ab", p["angebot"]
+def _price_rows(v):
+    kauf = fmt_eur(v["kauf_netto"])
+    lease = fmt_eur(v["leasing_ab_monat_netto"])
+    rows = []
+    if kauf:
+        rows.append(f'<div class="sx-price__row"><span class="sx-price__label">Kauf</span><span class="sx-price__value">{kauf} <small>netto</small></span></div>')
     else:
-        label, net = "Preis ab", p["netto"]
-    lnet = p["leasing_48"]
-    return (f'<div class="price-line"><span class="price-label">{label} inkl. MwSt.</span><span class="price-value">{fmt_eur(net * MWST)}</span><span class="price-net">{fmt_eur(net)} netto</span></div>'
-            f'<div class="price-line"><span class="price-label">Leasing ab, inkl. MwSt.</span><span class="price-value">{fmt_eur(lnet * MWST)}</span><span class="price-net">{fmt_eur(lnet)} netto pro Monat, 48 Monate</span></div>')
-
-
-def price_html(slug):
-    if not PRICES_LIVE or not os.path.exists(PRICES_FILE):
-        return "<!--price--><!--/price-->"
-    with open(PRICES_FILE, encoding="utf-8") as f:
-        p = json.load(f)["produkte"].get(slug)
-    if not p:
-        return "<!--price--><!--/price-->"
-    if p.get("varianten"):
-        inner = "".join(f'<div class="price-variant"><div class="price-variant-title">{v["name"]}</div>{_price_lines(v)}</div>' for v in p["varianten"])
+        rows.append('<div class="sx-price__row"><span class="sx-price__label">Kauf</span><span class="sx-price__value sx-price__value--ask">auf Anfrage</span></div>')
+    if lease:
+        rows.append(f'<div class="sx-price__row"><span class="sx-price__label">Leasing</span><span class="sx-price__value sx-price__value--lease">ab {lease} <small>pro Monat bei {v["leasing_laufzeit_monate"]} Monaten Laufzeit</small></span></div>')
     else:
-        inner = _price_lines(p)
-    inner += '<p class="price-note">Zuz&uuml;glich Versand und Inbetriebnahme. Wartungspakete und Zubeh&ouml;r nach Wunsch im Angebot.</p>'
-    return '<!--price--><div class="price-block">' + inner + '</div><!--/price-->'
+        rows.append('<div class="sx-price__row"><span class="sx-price__label">Leasing</span><span class="sx-price__value sx-price__value--ask">auf Anfrage</span></div>')
+    rows.append(f'<div class="sx-price__row"><span class="sx-price__label">Miete</span><span class="sx-price__value sx-price__value--ask">{v["miete"]}</span></div>')
+    return "".join(rows)
+
+
+def price_html(slug, compact=False):
+    data = load_data("preise.json")
+    if data.get("mwst_anzeige") != "netto":
+        raise SystemExit('preise.json: nur "mwst_anzeige": "netto" ist freigegeben')
+    m = data["modelle"].get(slug)
+    if not m:
+        return f"<!--price:{slug}--><!--/price-->"
+    h = data["hinweise"]
+    multi = len(m["varianten"]) > 1
+    parts = ['<div class="sx-price">']
+    for v in m["varianten"]:
+        parts.append('<div class="sx-price__variant">')
+        if multi:
+            parts.append(f'<div class="sx-price__vname">{v["name"]}</div>')
+        parts.append(_price_rows(v))
+        parts.append('</div>')
+    if m["zubehoer"]:
+        parts.append('<div class="sx-price__acc"><span class="sx-price__acc-title">Zubehör</span>')
+        rec = [z for z in m["zubehoer"] if z.get("empfohlen")]
+        alt = [z for z in m["zubehoer"] if not z.get("empfohlen")]
+        for z in rec:
+            parts.append(f'<div class="sx-price__acc-item sx-price__acc-item--rec"><span>{z["name"]}<em>empfohlen</em></span><span>{fmt_eur(z["preis_netto"]) or z["preis_netto"]}</span></div>')
+        for z in alt:
+            label = f'alternativ {z["name"]}' if rec else z["name"]
+            parts.append(f'<div class="sx-price__acc-item"><span>{label}</span><span>{fmt_eur(z["preis_netto"]) or z["preis_netto"]}</span></div>')
+        if slug.startswith("gausium-"):
+            parts.append(f'<p>Die Station ist nicht im Kaufpreis enthalten. {h["station_gausium"]}</p>')
+        parts.append('</div>')
+    if not compact:
+        parts.append(f'<p class="sx-price__note">{h["netto"]} {h["zielgruppe"]} {h["leasing"]} {h["service"]}</p>')
+    parts.append('</div>')
+    return f"<!--price:{slug}-->" + "".join(parts) + "<!--/price-->"
+
+
+def _product(slug):
+    for p in load_data("produkte.json")["produkte"]:
+        if p["slug"] == slug:
+            return p
+    raise SystemExit(f"produkte.json: Modell {slug} fehlt")
+
+
+def _title(p, v=None):
+    """Anzeigename mit Hersteller, z. B. "Gausium Beetle 2.0" oder "KEENON KLEENBOT C40"."""
+    name = v["name"] if v else p["name"]
+    if p["hersteller"] == "Gausium":
+        return f"Gausium {name}"
+    if name.startswith(("KLEENBOT",)):
+        return f"KEENON {name}"
+    return name
+
+
+def _link(p, rel):
+    return rel + p["seite"] + "index.html" if p["seite"] else rel + "kontakt/termin/index.html"
+
+
+def model_card_html(slug, rel):
+    p = _product(slug)
+    # Auf Karten zeigt Beetle die Variante 2.0, sonst die erste Variante
+    v = p["varianten"][-1] if slug == "gausium-beetle" else p["varianten"][0]
+    title = _title(p, v) if slug == "gausium-beetle" else _title(p)
+    facts = "".join(f'<li><b>{k["wert"]}</b>{k["label"]}</li>' for k in v["kennzahlen"])
+    link = _link(p, rel)
+    img = f'<img class="sx-card__img" src="{rel}{p["bild"]}" alt="{title} im Einsatz" loading="lazy">' if p["bild"] else ""
+    return (f'<!--model:{slug}--><article class="sx-card sx-model">{img}<div class="sx-card__body">'
+            f'<span class="sx-model__maker">{p["bereich"]}sroboter · {p["kategorie"]}</span>'
+            f'<h3><a href="{link}" style="color:inherit;text-decoration:none">{title}</a></h3>'
+            f'<p>{p["einsatz"]}</p><ul class="sx-facts">{facts}</ul>'
+            f'{price_html(slug, compact=True)}'
+            f'<a class="sx-card__more" href="{link}">Zum Modell &rarr;</a>'
+            '</div></article><!--/model-->')
+
+
+def model_mini_html(slug, variant, rel):
+    p = _product(slug)
+    pr = load_data("preise.json")["modelle"][slug]
+    vi = next((i for i, v in enumerate(p["varianten"]) if v["id"] == variant), 0)
+    v = p["varianten"][vi]
+    k = v["kennzahlen"][0] if v["kennzahlen"] else None
+    kauf = fmt_eur(pr["varianten"][vi]["kauf_netto"])
+    price = f'<span class="sx-price-from">{kauf} netto</span>' if kauf else '<span class="sx-price-from">Preis auf Anfrage</span>'
+    extra = f'<span>{v.get("zusatz", "").capitalize() + ", " if v.get("zusatz") else ""}{k["label"]} {k["wert"]}</span>' if k else ""
+    tag = slug + (":" + variant if variant else "")
+    return (f'<!--modelmini:{tag}--><a class="sx-model-mini" href="{_link(p, rel)}"><strong>{_title(p, v)}</strong>'
+            f'{extra}{price}</a><!--/modelmini-->')
 
 
 def canonical_html(path_parts):
@@ -208,7 +318,7 @@ def process(path, check_only):
     top = parts[0] if depth >= 1 else None
     active = "home" if depth == 0 else ACTIVE_MAP.get(top)
     if parts[:2] == ["unternehmen", "referenzen"]:
-        active = "referenzen"
+        active = "ueber"
     if parts[:2] == ["kontakt", "termin"]:
         active = "service"
     slug = parts[-2] if len(parts) >= 2 else None
@@ -223,12 +333,14 @@ def process(path, check_only):
     content, n_footer = FOOTER_RE.subn(lambda m: footer_html(rel), content, count=1)
     if n_header and n_footer:
         content, n_scripts = SCRIPTS_RE.subn(lambda m: scripts_html(rel, slug), content, count=1)
-    content = STYLE_RE.sub(lambda m: m.group(1) + '\n<link rel="stylesheet" href="' + m.group(2) + 'assets/css/premium.css?v=' + PREMIUM_VERSION + '">', content, count=1)
+    content = STYLE_RE.sub(lambda m: m.group(1) + '\n<link rel="stylesheet" href="' + m.group(2) + 'assets/css/premium.css?v=' + PREMIUM_VERSION + '">' + '\n<link rel="stylesheet" href="' + m.group(2) + 'assets/css/sx.css?v=' + SX_VERSION + '">', content, count=1)
     content = HERO_RE.sub(lambda m: m.group(1) + '  <a href="' + rel + 'index.html" class="hero-brand"><img src="' + rel + 'assets/img/logo/wordmark-original.png" alt="SapheraX" width="1607" height="508"></a>\n', content, count=1)
     content = PROTO_BANNER_RE.sub("", content)
-    # Fehlt die Preisdatei (z. B. im GitHub-Build), bleibt der bereits eingetragene Preisblock unveraendert.
-    if "<!--price-->" in content and (not PRICES_LIVE or os.path.exists(PRICES_FILE)):
-        content = PRICE_RE.sub(lambda m: price_html(slug), content, count=1)
+    # Alte Preismarker der Modellseiten bleiben leer, bis die Modellvorlage (Prompt 2) kommt.
+    content = OLD_PRICE_RE.sub("<!--price--><!--/price-->", content)
+    content = PRICE_RE.sub(lambda m: price_html(m.group(1)), content)
+    content = MODEL_RE.sub(lambda m: model_card_html(m.group(1), rel), content)
+    content = MINI_RE.sub(lambda m: model_mini_html(m.group(1), m.group(2), rel), content)
     content = CANONICAL_RE.sub(lambda m: canonical_html(parts[:-1]), content, count=1)
 
     if content != original:
