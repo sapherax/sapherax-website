@@ -227,11 +227,20 @@
       "varianten": [
         {
           "id": "t10",
-          "name": "MARKETING BOT T10",
+          "name": "DINERBOT T10 (Gastronomie)",
           "kauf_netto": 12300,
           "leasing_ab_monat_netto": 292,
           "leasing_laufzeit_monate": 48,
           "miete": "auf Anfrage"
+        },
+        {
+          "id": "t10-infopoint",
+          "name": "MARKETING BOT T10 (Infopoint)",
+          "kauf_netto": "auf Anfrage",
+          "leasing_ab_monat_netto": "auf Anfrage",
+          "leasing_laufzeit_monate": 48,
+          "miete": "auf Anfrage",
+          "hinweis": "Wir bieten individuelle Anpassungen, abgestimmt auf Ihren Betrieb. Sprechen Sie uns an."
         }
       ],
       "zubehoer": []

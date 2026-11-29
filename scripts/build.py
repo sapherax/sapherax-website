@@ -57,6 +57,24 @@ SOCIAL_LINKS = (
 )
 
 
+# Megamenue Systeme & Loesungen: (Ordner der Modellseite, Anzeigename). Vorschaubilder liegen in assets/img/menu/<ordner>.webp
+CLEANING_MENU = [("kleenbot-c30", "KLEENBOT C30"), ("kleenbot-c40", "KLEENBOT C40"), ("kleenbot-c55", "KLEENBOT C55"),
+                 ("gausium-phantas", "Gausium Phantas"), ("gausium-mira", "Gausium Mira"), ("gausium-beetle", "Gausium Beetle"),
+                 ("gausium-marvel", "Gausium Marvel")]
+GASTRO_MENU = [("dinerbot-t3", "DINERBOT T3"), ("dinerbot-t8", "DINERBOT T8"), ("dinerbot-t9", "DINERBOT T9"),
+               ("dinerbot-t10", "DINERBOT T10"), ("dinerbot-t11", "DINERBOT T11")]
+MARKETING_MENU = [("dinerbot-t10", "MARKETING BOT T10")]
+ROOM_MENU = [("butlerbot-w3", "BUTLERBOT W3")]
+TRANSPORT_MENU = [("transportroboter-s100", "Transportroboter S100"), ("transportroboter-s300", "Transportroboter S300")]
+
+
+def mega_items(rel, items):
+    return "".join(
+        f'<a class="mega-item" href="{rel}systeme-and-loesungen/{slug}/index.html">'
+        f'<img src="{rel}assets/img/menu/{slug}.webp" alt="" width="40" height="40" loading="lazy">{name}</a>'
+        for slug, name in items)
+
+
 def header_html(rel, active):
     def cls(key):
         return ' class="active"' if active == key else ""
@@ -71,18 +89,12 @@ def header_html(rel, active):
         f'      <div class="has-submenu"><a href="{rel}systeme-and-loesungen/index.html"{cls("systeme")}>Systeme &amp; Lösungen</a><div class="submenu submenu-mega">'
         f'<div class="submenu-col"><span class="submenu-label">Flächenreinigung</span>'
         f'<a href="{rel}systeme-and-loesungen/index.html#reinigen">Übersicht</a>'
-        f'<a href="{rel}systeme-and-loesungen/kleenbot-c30/index.html">KEENON KLEENBOT C30</a>'
-        f'<a href="{rel}systeme-and-loesungen/kleenbot-c40/index.html">KEENON KLEENBOT C40</a>'
-        f'<a href="{rel}systeme-and-loesungen/kleenbot-c55/index.html">KEENON KLEENBOT C55</a>'
-        f'<a href="{rel}systeme-and-loesungen/gausium-phantas/index.html">Gausium Phantas</a>'
-        f'<a href="{rel}systeme-and-loesungen/gausium-mira/index.html">Gausium Mira</a>'
-        f'<a href="{rel}systeme-and-loesungen/gausium-beetle/index.html">Gausium Beetle</a>'
-        f'<a href="{rel}systeme-and-loesungen/gausium-marvel/index.html">Gausium Marvel</a>'
+        + mega_items(rel, CLEANING_MENU) +
         f'</div><div class="submenu-col">'
-        f'<span class="submenu-label">Gastronomie</span><a href="{rel}systeme-and-loesungen/dinerbot-t3/index.html">DINERBOT T3</a><a href="{rel}systeme-and-loesungen/dinerbot-t8/index.html">DINERBOT T8</a><a href="{rel}systeme-and-loesungen/dinerbot-t9/index.html">DINERBOT T9</a><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">DINERBOT T10</a><a href="{rel}systeme-and-loesungen/dinerbot-t11/index.html">DINERBOT T11</a>'
-        f'<span class="submenu-label">Marketing und Infopoint</span><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">MARKETING BOT T10</a>'
-        f'<span class="submenu-label">Roomservice &amp; Etagenlieferung</span><a href="{rel}systeme-and-loesungen/butlerbot-w3/index.html">BUTLERBOT W3</a>'
-        f'<span class="submenu-label">Transportieren</span><a href="{rel}systeme-and-loesungen/transportroboter-s100/index.html">Transportroboter S100</a><a href="{rel}systeme-and-loesungen/transportroboter-s300/index.html">Transportroboter S300</a>'
+        f'<span class="submenu-label">Gastronomie</span>' + mega_items(rel, GASTRO_MENU) +
+        f'<span class="submenu-label">Marketing und Infopoint</span>' + mega_items(rel, MARKETING_MENU) +
+        f'<span class="submenu-label">Roomservice &amp; Etagenlieferung</span>' + mega_items(rel, ROOM_MENU) +
+        f'<span class="submenu-label">Transportieren</span>' + mega_items(rel, TRANSPORT_MENU) +
         f'</div>'
         '</div></div>\n'
         f'      <div class="has-submenu"><a href="{rel}einsatzbereiche-1/index.html"{cls("einsatzbereiche")}>Einsatzbereiche</a><div class="submenu"><a href="{rel}einsatzbereiche-1/gastronomie/index.html">Gastronomie</a><a href="{rel}einsatzbereiche-1/hotellerie/index.html">Hospitality / Hotels</a><a href="{rel}einsatzbereiche-1/handel/index.html">Handel &amp; Marketing</a><a href="{rel}einsatzbereiche-1/pflege/index.html">Pflege &amp; Betreuung</a><a href="{rel}einsatzbereiche-1/reinigung/index.html">Reinigung &amp; Hygiene</a><a href="{rel}einsatzbereiche-1/transportieren/index.html">Transport &amp; Logistik</a></div></div>\n'
@@ -161,7 +173,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129l"
+THEME_VERSION = "20261129m"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -169,7 +181,7 @@ THEME_VERSION = "20261129l"
 #   <!--pricecard:slug--><!--/pricecard-->  kurze Preiszeile auf Karten in der Uebersicht
 PRICES_FILE = os.path.join(REPO, "data", "preise.json")
 PRICE_RE = re.compile(r'<!--price-->.*?<!--/price-->', re.S)
-PRICECARD_RE = re.compile(r'<!--pricecard:([a-z0-9-]+)-->.*?<!--/pricecard-->', re.S)
+PRICECARD_RE = re.compile(r'<!--pricecard:([a-z0-9-]+)(?::([a-z0-9-]+))?-->.*?<!--/pricecard-->', re.S)
 _PRICES = None
 
 
@@ -217,7 +229,8 @@ def price_html(slug):
         out.append('</div>')
     for i, v in enumerate(vs):
         title = f'<div class="price-variant-title">{v["name"]}</div>' if len(vs) > 1 else ""
-        out.append(f'<div class="price-variant" data-variant="{v["id"]}">{title}{_price_rows(v, h)}</div>')
+        note = f'<p class="price-variant-note">{v["hinweis"]}</p>' if v.get("hinweis") else ""
+        out.append(f'<div class="price-variant" data-variant="{v["id"]}">{title}{_price_rows(v, h)}{note}</div>')
     if m["zubehoer"]:
         out.append('<div class="price-acc"><div class="price-acc-title">Zubeh&ouml;r</div>')
         rec = [z for z in m["zubehoer"] if z["empfohlen"]]
@@ -238,13 +251,18 @@ def price_html(slug):
     return "<!--price-->" + "".join(out) + "<!--/price-->"
 
 
-def pricecard_html(slug):
+def pricecard_html(slug, variant=None):
+    tag = slug + (":" + variant if variant else "")
     m = load_prices()["modelle"].get(slug)
     if not m:
-        return f"<!--pricecard:{slug}--><!--/pricecard-->"
-    vs = m["varianten"]
+        return f"<!--pricecard:{tag}--><!--/pricecard-->"
+    vs = [v for v in m["varianten"] if v["id"] == variant] if variant else m["varianten"]
+    if not variant:
+        priced = [v for v in vs if fmt_eur(v["kauf_netto"])]
+        vs = priced or vs
     if all(fmt_eur(v["kauf_netto"]) is None for v in vs):
         inner = '<span class="pc-line">Preis auf Anfrage</span>'
+        inner += "".join(f'<span class="pc-note">{v["hinweis"]}</span>' for v in vs if v.get("hinweis"))
     else:
         lines = []
         for v in vs:
@@ -254,7 +272,7 @@ def pricecard_html(slug):
         if leases:
             lines.append(f'<span class="pc-line pc-lease">Leasing ab {fmt_eur(min(leases))} pro Monat</span>')
         inner = "".join(lines)
-    return f'<!--pricecard:{slug}--><span class="price-card">{inner}</span><!--/pricecard-->'
+    return f'<!--pricecard:{tag}--><span class="price-card">{inner}</span><!--/pricecard-->'
 
 
 def canonical_html(path_parts):
@@ -290,7 +308,7 @@ def process(path, check_only):
     content = HERO_RE.sub(lambda m: m.group(1) + '  <a href="' + rel + 'index.html" class="hero-brand"><img src="' + rel + 'assets/img/logo/wordmark-original.png" alt="SapheraX" width="1607" height="508"></a>\n', content, count=1)
     content = PROTO_BANNER_RE.sub("", content)
     content = PRICE_RE.sub(lambda m: price_html(slug), content, count=1)
-    content = PRICECARD_RE.sub(lambda m: pricecard_html(m.group(1)), content)
+    content = PRICECARD_RE.sub(lambda m: pricecard_html(m.group(1), m.group(2)), content)
     content = CANONICAL_RE.sub(lambda m: canonical_html(parts[:-1]), content, count=1)
 
     if content != original:

@@ -176,3 +176,13 @@ nav.main .submenu a small { font-size: 11px; color: var(--text-muted); font-weig
 @media (max-width: 700px) { .price-line { grid-template-columns: 70px 1fr; } .price-value { font-size: 21px; } }
 .price-card .pc-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
 .price-card .pc-price { white-space: nowrap; }
+
+/* Menü mit Vorschaubildern */
+nav.main .submenu a.mega-item { display: flex; align-items: center; gap: 10px; padding: 5px 10px; }
+nav.main .submenu a.mega-item img { width: 40px; height: 40px; flex: 0 0 40px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid var(--silver-line); }
+@media (max-width: 900px) {
+  nav.main .submenu a.mega-item { padding: 5px 0; }
+  nav.main .submenu a.mega-item img { width: 32px; height: 32px; flex-basis: 32px; }
+}
+.price-variant-note { margin: 2px 0 0; font-size: 14px; color: var(--sx-navy); font-weight: 700; }
+.price-card .pc-note { font-size: 13px; color: var(--text-secondary); line-height: 1.45; margin-top: 4px; }
