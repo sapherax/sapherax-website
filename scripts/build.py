@@ -162,6 +162,7 @@ def scripts_html(rel, slug):
     lines = []
     if slug in GALLERY_SLUGS:
         lines.append(f'<script src="{rel}assets/js/gallery.js" defer></script>')
+    lines.append(f'<script src="{rel}assets/js/korb.js?v=20261129a" defer></script>')
     lines.append(f'<script src="{rel}assets/js/consent.js" defer></script>')
     return "\n".join(lines)
 
@@ -170,6 +171,7 @@ HEADER_RE = re.compile(r'<header class="site">.*?</header>', re.DOTALL)
 FOOTER_RE = re.compile(r'<footer class="site">.*?</footer>', re.DOTALL)
 SCRIPTS_RE = re.compile(
     r'(?:<script src="(?:\.\./)*assets/js/gallery\.js"[^>]*></script>\s*)?'
+    r'(?:<script src="(?:\.\./)*assets/js/korb\.js[^"]*"[^>]*></script>\s*)?'
     r'<script src="(?:\.\./)*assets/js/consent\.js"[^>]*></script>'
 )
 HERO_RE = re.compile(r'(<section class="hero[^"]*"[^>]*>\n)(?:[ \t]*<a href="[^"]*" class="hero-brand">.*?</a>\n)?')
@@ -177,7 +179,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129y"
+THEME_VERSION = "20261129z"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -444,6 +446,24 @@ def flyer_html(slug, rel):
     return "<!--flyer-->" + inner + "<!--/flyer-->"
 
 
+# Anfragekorb: Button "Zur Anfrage hinzufügen" auf den Modellseiten (assets/js/korb.js)
+KORB_RE = re.compile(r'<!--korb-->.*?<!--/korb-->', re.S)
+KORB_NAMES = {
+    "kleenbot-c30": "KEENON KLEENBOT C30", "kleenbot-c40": "KEENON KLEENBOT C40", "kleenbot-c55": "KEENON KLEENBOT C55",
+    "gausium-phantas": "Gausium Phantas", "gausium-mira": "Gausium Mira", "gausium-beetle": "Gausium Beetle", "gausium-marvel": "Gausium Marvel",
+    "dinerbot-t3": "KEENON DINERBOT T3", "dinerbot-t8": "KEENON DINERBOT T8", "dinerbot-t9": "KEENON DINERBOT T9",
+    "dinerbot-t10": "KEENON DINERBOT T10", "dinerbot-t11": "KEENON DINERBOT T11", "butlerbot-w3": "KEENON BUTLERBOT W3",
+    "transportroboter-s100": "KEENON S100", "transportroboter-s300": "KEENON S300",
+}
+
+
+def korb_html(slug):
+    name = KORB_NAMES.get(slug)
+    inner = (f'<button type="button" class="btn btn-secondary korb-btn" data-korb-add data-korb-name="{name}" hidden>'
+             'Zur Anfrage hinzufügen</button>') if name else ""
+    return "<!--korb-->" + inner + "<!--/korb-->"
+
+
 def canonical_html(path_parts):
     if path_parts:
         return '<link rel="canonical" href="https://www.sapherax.com/' + "/".join(path_parts) + '/">'
@@ -478,6 +498,7 @@ def process(path, check_only):
     content = PROTO_BANNER_RE.sub("", content)
     content = PRICE_RE.sub(lambda m: price_html(slug), content, count=1)
     content = DATENBLATT_RE.sub(lambda m: datenblatt_html(slug, rel), content)
+    content = KORB_RE.sub(lambda m: korb_html(slug), content)
     content = FLYER_RE.sub(lambda m: flyer_html(slug, rel), content)
     content = PRICECARD_RE.sub(lambda m: pricecard_html(m.group(1), m.group(2)), content)
     content = FLAECHEN_RE.sub(lambda m: flaechen_html(slug, rel), content, count=1)
