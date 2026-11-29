@@ -1,0 +1,117 @@
+/* SapheraX Design (Konzept Schritt 1): Farben, Schriften, Abstände, Karten und Buttons aus dem Branch "redesign".
+   Wird nach style.css und premium.css geladen und ändert nur die Optik.
+   Aufbau, Header mit schwebender grauer Menüleiste, Menüpunkte und Texte bleiben unverändert. */
+
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/montserrat-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Arimo"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/arimo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Arimo"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/arimo-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* Farben aus dem Logo */
+  --sx-navy: #12203A;
+  --sx-navy-2: #1B2E52;
+  --sx-cyan: #1EB8E6;
+  --sx-cyan-hover: #4FCBF0;
+  --sx-cyan-dark: #0A7FA6;   /* Cyan für Text und Links auf Weiß */
+  --sx-cyan-tint: #E6F7FD;
+  --sx-bg-soft: #F4F7FA;
+
+  /* Bestehende Variablen auf das neue Design abbilden */
+  --font-body: "Arimo", Arial, "Helvetica Neue", sans-serif;
+  --font-head: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --navy: var(--sx-navy);
+  --navy-2: var(--sx-navy-2);
+  --accent: var(--sx-cyan-dark);
+  --accent-dark: var(--sx-navy-2);
+  --accent-tint: var(--sx-cyan-tint);
+  --text-primary: #12203A;
+  --text-secondary: #3A4659;
+  --text-muted: #667085;
+  --border: #E3E7EE;
+  --bg: #FFFFFF;
+  --silver-line: #E3E7EE;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-card: 0 1px 2px rgba(18,32,58,.06), 0 10px 30px rgba(18,32,58,.08);
+  --shadow-card-hover: 0 2px 4px rgba(18,32,58,.08), 0 18px 44px rgba(18,32,58,.14);
+}
+
+/* ---------- Schriften ---------- */
+body { font-family: var(--font-body); color: var(--text-secondary); background: #fff; }
+h1, h2, h3, h4, .logo-text, .hero-split h1, .hero-compact h1, footer.site .footer-title { font-family: var(--font-head); color: var(--text-primary); }
+nav.main a, .btn, .eyebrow, .stat-num, .trust-list strong { font-family: var(--font-head); }
+nav.main a { font-weight: 600; }
+.eyebrow { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+.hero-split h1, .hero-compact h1, .cta-band h2, .final-cta h2, .panel-2 > div:last-child h2 { color: #fff; }
+
+/* ---------- Flächen und Abstände ---------- */
+body section:not(.hero) { padding: 96px 0; }
+section.alt, body.home section.alt { background: var(--sx-bg-soft); border-top: 0; border-bottom: 0; }
+body section.trust-bar { background: #fff; border-bottom: 1px solid var(--silver-line); }
+header.site + section:not(.hero) { padding-top: 120px; }
+@media (max-width: 900px) {
+  body section:not(.hero) { padding: 64px 0; }
+  header.site + section:not(.hero) { padding-top: 92px; }
+}
+body section.buybox { padding: 56px 0; }
+body section.trust-bar { padding: 28px 0; }
+@media (max-width: 900px) { body section.trust-bar { padding: 22px 0; } }
+
+/* Akzente in Cyan */
+body h2.center::after { background: var(--sx-cyan); }
+.trust-list li { border-left-color: var(--sx-cyan); }
+body .steps .step .num { color: rgba(30,184,230,.35); }
+.hero-split .eyebrow, .hero-compact .eyebrow { color: var(--sx-cyan); }
+.panel-2 > div:last-child .check-list li::before { background: var(--sx-cyan); }
+a { color: var(--sx-cyan-dark); }
+
+/* ---------- Buttons ---------- */
+.btn { font-weight: 700; border-radius: 999px; border-width: 2px; }
+.btn:focus-visible { outline: 3px solid var(--sx-cyan); outline-offset: 3px; }
+.btn-primary,
+.hero-split .btn-primary, .hero-compact .btn-primary, .final-cta .btn-primary, .cta-band .btn-primary,
+footer.site .footer-col a.footer-btn {
+  background: var(--sx-cyan); color: var(--sx-navy); border-color: var(--sx-cyan);
+  box-shadow: 0 6px 18px rgba(30,184,230,.30);
+}
+.btn-primary:hover,
+.hero-split .btn-primary:hover, .hero-compact .btn-primary:hover, .final-cta .btn-primary:hover, .cta-band .btn-primary:hover,
+footer.site .footer-col a.footer-btn:hover {
+  background: var(--sx-cyan-hover); border-color: var(--sx-cyan-hover); color: var(--sx-navy);
+  box-shadow: 0 10px 24px rgba(30,184,230,.38); transform: translateY(-1px);
+}
+header.site .btn-primary { box-shadow: 0 4px 14px rgba(30,184,230,.30); }
+.btn-secondary { background: transparent; color: var(--sx-navy); border-color: var(--sx-navy); }
+.btn-secondary:hover { background: var(--sx-navy); color: #fff; }
+.hero-split .btn-secondary, .hero-compact .btn-secondary, .final-cta .btn-secondary,
+.cta-band .btn-secondary, .cta-band .btn-outline-light, .btn-outline-light {
+  background: transparent; color: #fff; border-color: rgba(255,255,255,.7); box-shadow: none;
+}
+.hero-split .btn-secondary:hover, .hero-compact .btn-secondary:hover, .final-cta .btn-secondary:hover,
+.cta-band .btn-secondary:hover, .cta-band .btn-outline-light:hover, .btn-outline-light:hover {
+  background: rgba(255,255,255,.12); color: #fff;
+}
+
+/* ---------- Karten ---------- */
+.card, .product-card, .grid > .card, .step, .mk-card, .stat, .faq-item, .buybox-card, .panel-2 > div {
+  border-radius: var(--radius-lg);
+}
+.card, .product-card, .grid > .card { border: 1px solid var(--silver-line); box-shadow: var(--shadow-card); }
+.card:hover, .product-card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-3px); }
+body .steps .step, .mk-card, .stat { border: 1px solid var(--silver-line); }
+.faq-item { border: 1px solid var(--silver-line); }
+.product-page .faq-item { border: 1px solid var(--silver-line); }
+.product-page .grid-4 .card { border-top: 3px solid var(--sx-cyan); }
+.systems-block .sys-group, #reinigen .sys-group { border-left-color: var(--sx-cyan); }
+.product-page .download-list a.btn::before { background: var(--sx-cyan-tint); color: var(--sx-cyan-dark); }
+.branch-card .branch-tag { color: var(--sx-cyan-dark); }
+
+/* ---------- Dunkle Flächen in Navy ---------- */
+.hero-split, .hero.hero-compact, .final-cta, .cta-band, .panel-2 > div:last-child {
+  background: linear-gradient(120deg, var(--sx-navy) 0%, var(--sx-navy-2) 100%);
+}
+.hero-split { background: linear-gradient(115deg, var(--sx-navy) 0%, var(--sx-navy) 42%, var(--sx-navy-2) 100%); }
+footer.site { background: var(--sx-navy); }
+footer.site .footer-col a:hover { color: var(--sx-cyan); }
