@@ -69,7 +69,7 @@ def header_html(rel, active):
         '    <nav class="main">\n'
         f'      <div class="has-submenu"><a href="{rel}index.html"{cls("home")}>Home</a><div class="submenu"><a href="{rel}index.html#angebot">Unser Angebot für Sie</a><a href="{rel}index.html#loesungen">Unsere Lösungen im Überblick</a><a href="{rel}index.html#branchen">Lösungen nach Branche</a><a href="{rel}index.html#marketing">Marketing und Aufmerksamkeit</a><a href="{rel}index.html#gebaeudedienstleister">Angebot für Gebäudedienstleister</a><a href="{rel}index.html#referenzprojekte">Referenzprojekte</a><a href="{rel}index.html#praxis">Robotik in der Praxis</a><a href="{rel}index.html#ablauf">So arbeiten wir</a></div></div>\n'
         f'      <div class="has-submenu"><a href="{rel}systeme-and-loesungen/index.html"{cls("systeme")}>Systeme &amp; Lösungen</a><div class="submenu submenu-mega">'
-        f'<div class="submenu-col"><span class="submenu-label">Reinigungsroboter</span>'
+        f'<div class="submenu-col"><span class="submenu-label">Flächenreinigung</span>'
         f'<a href="{rel}systeme-and-loesungen/index.html#reinigen">Übersicht</a>'
         f'<a href="{rel}systeme-and-loesungen/kleenbot-c30/index.html">KEENON KLEENBOT C30</a>'
         f'<a href="{rel}systeme-and-loesungen/kleenbot-c40/index.html">KEENON KLEENBOT C40</a>'
