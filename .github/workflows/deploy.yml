@@ -50,6 +50,30 @@ jobs:
         with:
           path: '.'
 
+      # GitHub findet das gerade hochgeladene Paket manchmal erst nach einigen Sekunden.
+      # Deshalb kurz warten und bei einem Fehler bis zu zweimal neu versuchen.
+      - name: Kurz warten
+        run: sleep 15
+
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Warten vor zweitem Versuch
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (zweiter Versuch)
+        id: deployment2
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Warten vor drittem Versuch
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (dritter Versuch)
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v4
