@@ -177,7 +177,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129w"
+THEME_VERSION = "20261129x"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -418,6 +418,19 @@ def vergleich_html(rel):
             f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div><!--/vergleich-->')
 
 
+# SapheraX Datenblatt (CLAUDE.md Regel 10): Download aus assets/datenblaetter/<ordner>.pdf, sonst "Datenblatt folgt".
+DATENBLATT_RE = re.compile(r'<!--datenblatt-->.*?<!--/datenblatt-->', re.S)
+
+
+def datenblatt_html(slug, rel):
+    if slug and os.path.exists(os.path.join(REPO, "assets", "datenblaetter", f"{slug}.pdf")):
+        inner = (f'<a href="{rel}assets/datenblaetter/{slug}.pdf" class="btn btn-secondary bb-datenblatt" '
+                 f'target="_blank" rel="noopener">SapheraX Datenblatt (PDF)</a>')
+    else:
+        inner = '<span class="bb-datenblatt-folgt">Datenblatt folgt</span>'
+    return "<!--datenblatt-->" + inner + "<!--/datenblatt-->"
+
+
 def canonical_html(path_parts):
     if path_parts:
         return '<link rel="canonical" href="https://www.sapherax.com/' + "/".join(path_parts) + '/">'
@@ -451,6 +464,7 @@ def process(path, check_only):
     content = HERO_RE.sub(lambda m: m.group(1) + '  <a href="' + rel + 'index.html" class="hero-brand"><img src="' + rel + 'assets/img/logo/wordmark-original.png" alt="SapheraX" width="1607" height="508"></a>\n', content, count=1)
     content = PROTO_BANNER_RE.sub("", content)
     content = PRICE_RE.sub(lambda m: price_html(slug), content, count=1)
+    content = DATENBLATT_RE.sub(lambda m: datenblatt_html(slug, rel), content)
     content = PRICECARD_RE.sub(lambda m: pricecard_html(m.group(1), m.group(2)), content)
     content = FLAECHEN_RE.sub(lambda m: flaechen_html(slug, rel), content, count=1)
     content = RKARTEN_RE.sub(lambda m: rkarten_html(rel), content, count=1)
