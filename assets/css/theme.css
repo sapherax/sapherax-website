@@ -138,7 +138,7 @@ body.home .grid-3 > .card-wide h3 { font-size: 24px; }
 /* ---------- Schritt 3: Megamenü Systeme & Lösungen ---------- */
 nav.main .submenu a small { font-size: 11px; color: var(--text-muted); font-weight: 400; margin-left: 4px; }
 @media (min-width: 901px) {
-  nav.main .has-submenu:hover .submenu.submenu-mega { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; min-width: 640px; padding: 12px; }
+  nav.main .has-submenu:hover .submenu.submenu-mega { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; width: 600px; min-width: 0; padding: 12px; }
   nav.main .submenu-mega .submenu-label { white-space: nowrap; }
   nav.main .submenu-mega .submenu-col:first-child { background: var(--sx-bg-soft); border-radius: 12px; padding: 4px; }
 }

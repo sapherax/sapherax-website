@@ -72,14 +72,14 @@ def header_html(rel, active):
         f'<div class="submenu-col"><span class="submenu-label">Reinigungsroboter</span>'
         f'<a href="{rel}systeme-and-loesungen/index.html#reinigen">Übersicht</a>'
         f'<a href="{rel}systeme-and-loesungen/kleenbot-c30/index.html">KEENON KLEENBOT C30</a>'
-        f'<a href="{rel}systeme-and-loesungen/kleenbot-c40/index.html">KEENON KLEENBOT C40 <small>mit Ladestation oder Workstation</small></a>'
+        f'<a href="{rel}systeme-and-loesungen/kleenbot-c40/index.html">KEENON KLEENBOT C40</a>'
         f'<a href="{rel}systeme-and-loesungen/kleenbot-c55/index.html">KEENON KLEENBOT C55</a>'
-        f'<a href="{rel}systeme-and-loesungen/gausium-phantas/index.html">Gausium Phantas <small>und Phantas Extra</small></a>'
+        f'<a href="{rel}systeme-and-loesungen/gausium-phantas/index.html">Gausium Phantas</a>'
         f'<a href="{rel}systeme-and-loesungen/gausium-mira/index.html">Gausium Mira</a>'
-        f'<a href="{rel}systeme-and-loesungen/gausium-beetle/index.html">Gausium Beetle <small>und Beetle 2.0</small></a>'
+        f'<a href="{rel}systeme-and-loesungen/gausium-beetle/index.html">Gausium Beetle</a>'
         f'<a href="{rel}systeme-and-loesungen/gausium-marvel/index.html">Gausium Marvel</a>'
         f'</div><div class="submenu-col">'
-        f'<span class="submenu-label">Gastronomie</span><a href="{rel}systeme-and-loesungen/dinerbot-t3/index.html">DINERBOT T3</a><a href="{rel}systeme-and-loesungen/dinerbot-t8/index.html">DINERBOT T8</a><a href="{rel}systeme-and-loesungen/dinerbot-t9/index.html">DINERBOT T9</a><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">MARKETING BOT T10</a><a href="{rel}systeme-and-loesungen/dinerbot-t11/index.html">DINERBOT T11</a>'
+        f'<span class="submenu-label">Gastronomie</span><a href="{rel}systeme-and-loesungen/dinerbot-t3/index.html">DINERBOT T3</a><a href="{rel}systeme-and-loesungen/dinerbot-t8/index.html">DINERBOT T8</a><a href="{rel}systeme-and-loesungen/dinerbot-t9/index.html">DINERBOT T9</a><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">DINERBOT T10</a><a href="{rel}systeme-and-loesungen/dinerbot-t11/index.html">DINERBOT T11</a>'
         f'<span class="submenu-label">Marketing und Infopoint</span><a href="{rel}systeme-and-loesungen/dinerbot-t10/index.html">MARKETING BOT T10</a>'
         f'<span class="submenu-label">Roomservice &amp; Etagenlieferung</span><a href="{rel}systeme-and-loesungen/butlerbot-w3/index.html">BUTLERBOT W3</a>'
         f'<span class="submenu-label">Transportieren</span><a href="{rel}systeme-and-loesungen/transportroboter-s100/index.html">Transportroboter S100</a><a href="{rel}systeme-and-loesungen/transportroboter-s300/index.html">Transportroboter S300</a>'
@@ -161,7 +161,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129i"
+THEME_VERSION = "20261129j"
 
 # Preise auf Produktseiten: erst nach Freigabe durch Jochen auf True setzen.
 # Die Preisdatei liegt bewusst ausserhalb des Repos (Ordner "Preisliste fuer Webshop").
