@@ -238,3 +238,16 @@ body section.flaechen-box { padding: 48px 0 0; }
 .auswahl-table tr.row-group th { background: var(--sx-cyan-tint); color: var(--sx-navy); font-family: var(--font-head); font-weight: 700; font-size: 13px; }
 .auswahl-table td.ok { color: var(--sx-cyan-dark); font-weight: 700; }
 .auswahl-table td.no { color: var(--text-muted); }
+.auswahl-table thead th a { color: #fff; text-decoration: none; }
+.auswahl-table thead th a:hover { color: var(--sx-cyan); }
+.auswahl-table tr.row-price td { font-family: var(--font-head); font-weight: 700; color: var(--sx-navy); letter-spacing: 0; font-size: 13px; }
+.px-grid { display: grid; gap: 20px; grid-template-columns: 1fr; margin-top: 28px; }
+@media (min-width: 900px) { .px-grid { grid-template-columns: repeat(3, 1fr); } }
+.px-card { background: #fff; border: 1px solid var(--silver-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; }
+.px-tag { align-self: flex-start; font-family: var(--font-head); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sx-cyan-dark); background: var(--sx-cyan-tint); padding: 4px 10px; border-radius: 999px; }
+.px-card h3 { margin: 0; font-size: 19px; }
+.px-card p { margin: 0; line-height: 1.6; font-size: 15px; }
+.px-card dl { display: grid; grid-template-columns: 80px 1fr; gap: 6px 12px; margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--silver-line); font-size: 14px; }
+.px-card dt { font-family: var(--font-head); font-weight: 700; color: var(--sx-navy); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.px-card dd { margin: 0; }
+.auswahl-table tr.row-price td { white-space: normal; }

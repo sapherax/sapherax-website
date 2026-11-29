@@ -174,7 +174,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129r"
+THEME_VERSION = "20261129t"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -363,11 +363,11 @@ def _tabellen_modelle():
     return out
 
 
-def auswahl_html():
+def auswahl_html(rel):
     d = load_clean()
     ms = _tabellen_modelle()
     dots = {3: "●●●", 2: "●●", 1: "●"}
-    head = "".join(f'<th scope="col">{m["kurz"]}</th>' for m in ms)
+    head = "".join(f'<th scope="col"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["kurz"]}</a></th>' for m in ms)
     body = ""
     for z in d["auswahl_zeilen"]:
         cells = "".join(f'<td class="dots-{m["auswahl"][z["id"]]}">{dots[m["auswahl"][z["id"]]]}</td>' for m in ms)
@@ -376,6 +376,16 @@ def auswahl_html():
     for z in d["boden_zeilen"]:
         cells = "".join('<td class="ok">✓</td>' if m["boeden"][z["id"]] else '<td class="no">–</td>' for m in ms)
         body += f'<tr><th scope="row">{z["name"]}</th>{cells}</tr>'
+    prices = load_prices()["modelle"]
+
+    def kauf(m):
+        out = []
+        for slug, vid in m.get("preise", [m["preis"]]):
+            v = next(x for x in prices[slug]["varianten"] if x["id"] == vid)
+            label = v["name"].split(" (")[0].replace("Phantas Extra", "Extra") + " " if m.get("preise") else ""
+            out.append(label + (fmt_eur(v["kauf_netto"]) or "auf Anfrage"))
+        return "<br>".join(out)
+    body += '<tr class="row-price"><th scope="row">Kaufpreis netto</th>' + "".join(f'<td>{kauf(m)}</td>' for m in ms) + '</tr>'
     return ('<!--auswahltabelle--><div class="table-scroll"><table class="sx-table auswahl-table">'
             f'<thead><tr><th scope="col">Ihre Situation</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
             '<p class="table-legend">●●● sehr gut geeignet · ●● geeignet · ● nur eingeschränkt · ✓ laut Hersteller geeignet · – nicht vorgesehen</p><!--/auswahltabelle-->')
@@ -442,7 +452,7 @@ def process(path, check_only):
     content = PRICECARD_RE.sub(lambda m: pricecard_html(m.group(1), m.group(2)), content)
     content = FLAECHEN_RE.sub(lambda m: flaechen_html(slug, rel), content, count=1)
     content = RKARTEN_RE.sub(lambda m: rkarten_html(rel), content, count=1)
-    content = AUSWAHL_RE.sub(lambda m: auswahl_html(), content, count=1)
+    content = AUSWAHL_RE.sub(lambda m: auswahl_html(rel), content, count=1)
     content = VERGLEICH_RE.sub(lambda m: vergleich_html(rel), content, count=1)
     content = CANONICAL_RE.sub(lambda m: canonical_html(parts[:-1]), content, count=1)
 
