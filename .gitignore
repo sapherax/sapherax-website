@@ -1,2 +1,4 @@
 CLAUDE.md
 *.json
+!data/*.json
+.claude/

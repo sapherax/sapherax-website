@@ -146,3 +146,33 @@ nav.main .submenu a small { font-size: 11px; color: var(--text-muted); font-weig
   nav.main .submenu-mega .submenu-col + .submenu-col { margin-top: 4px; border-top: 1px solid var(--border); }
   nav.main .submenu a small { display: block; margin: 2px 0 0; }
 }
+
+/* ---------- Schritt 4: Preisbox und Preiszeilen ---------- */
+.price-block { margin-top: 18px; padding: 18px 20px; border: 1px solid var(--silver-line); border-radius: var(--radius); background: var(--sx-bg-soft); gap: 10px; }
+.price-line { display: grid; grid-template-columns: 90px 1fr; column-gap: 12px; align-items: baseline; }
+.price-label { min-width: 0; font-size: 14px; color: var(--text-secondary); }
+.price-value { font-family: var(--font-head); font-size: 24px; font-weight: 800; color: var(--sx-navy); }
+.price-value.price-lease { font-size: 19px; color: var(--sx-cyan-dark); }
+.price-value.price-ask { font-size: 16px; font-weight: 700; color: var(--text-secondary); }
+.price-net { grid-column: 2; font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+.price-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.price-tab { font-family: var(--font-head); font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--silver-line); background: #fff; color: var(--sx-navy); cursor: pointer; }
+.price-tab.is-active { background: var(--sx-navy); border-color: var(--sx-navy); color: #fff; }
+.price-tab:focus-visible { outline: 3px solid var(--sx-cyan); outline-offset: 2px; }
+.price-block.has-switch .price-variant-title { display: none; }
+.price-variant { display: grid; gap: 8px; }
+.price-variant[hidden] { display: none; }
+.price-acc { margin-top: 6px; padding: 12px 14px; background: #fff; border-radius: 12px; display: grid; gap: 6px; font-size: 14px; }
+.price-acc-title { font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--sx-navy); }
+.price-acc-item { display: flex; justify-content: space-between; gap: 12px; }
+.price-acc-item.is-rec { font-weight: 700; color: var(--sx-navy); }
+.price-acc-item em { font-style: normal; font-family: var(--font-head); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--sx-navy); background: var(--sx-cyan); padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+.price-acc-note { margin: 0; font-size: 13px; color: var(--text-muted); }
+.price-note { margin: 4px 0 0; font-size: 12.5px; color: var(--text-muted); }
+.price-card { display: grid; gap: 2px; padding: 12px 22px 0; margin-top: auto; font-size: 14px; color: var(--text-secondary); }
+.price-card strong { font-family: var(--font-head); color: var(--sx-navy); font-size: 16px; }
+.price-card .pc-lease { color: var(--sx-cyan-dark); font-weight: 700; }
+.product-card { display: flex; flex-direction: column; }
+@media (max-width: 700px) { .price-line { grid-template-columns: 70px 1fr; } .price-value { font-size: 21px; } }
+.price-card .pc-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
+.price-card .pc-price { white-space: nowrap; }

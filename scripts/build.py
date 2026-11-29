@@ -161,47 +161,100 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261129j"
+THEME_VERSION = "20261129l"
 
-# Preise auf Produktseiten: erst nach Freigabe durch Jochen auf True setzen.
-# Die Preisdatei liegt bewusst ausserhalb des Repos (Ordner "Preisliste fuer Webshop").
-PRICES_LIVE = False
-PRICES_FILE = os.path.join(REPO, "..", "..", "Preisliste f\u00fcr Webshop", "prices.json")
+# Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
+# Marker im HTML:
+#   <!--price--><!--/price-->               Preisbox auf der Modellseite (Modell = Ordnername)
+#   <!--pricecard:slug--><!--/pricecard-->  kurze Preiszeile auf Karten in der Uebersicht
+PRICES_FILE = os.path.join(REPO, "data", "preise.json")
 PRICE_RE = re.compile(r'<!--price-->.*?<!--/price-->', re.S)
+PRICECARD_RE = re.compile(r'<!--pricecard:([a-z0-9-]+)-->.*?<!--/pricecard-->', re.S)
+_PRICES = None
+
+
+def load_prices():
+    global _PRICES
+    if _PRICES is None:
+        with open(PRICES_FILE, encoding="utf-8") as f:
+            _PRICES = json.load(f)
+        if _PRICES.get("mwst_anzeige") != "netto":
+            raise SystemExit('data/preise.json: freigegeben ist nur "mwst_anzeige": "netto"')
+    return _PRICES
 
 
 def fmt_eur(v):
-    v = round(v + 1e-9, 2)
-    s = f"{v:,.0f}" if abs(v - round(v)) < 0.005 else f"{v:,.2f}"
-    return s.replace(",", "X").replace(".", ",").replace("X", ".") + "\u00a0\u20ac"
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    s = f"{v:,.0f}" if float(v).is_integer() else f"{v:,.2f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".") + " €"
 
 
-MWST = 1.19
-
-
-def _price_lines(p):
-    if p.get("angebot"):
-        label, net = "Angebotspreis ab", p["angebot"]
-    else:
-        label, net = "Preis ab", p["netto"]
-    lnet = p["leasing_48"]
-    return (f'<div class="price-line"><span class="price-label">{label} inkl. MwSt.</span><span class="price-value">{fmt_eur(net * MWST)}</span><span class="price-net">{fmt_eur(net)} netto</span></div>'
-            f'<div class="price-line"><span class="price-label">Leasing ab, inkl. MwSt.</span><span class="price-value">{fmt_eur(lnet * MWST)}</span><span class="price-net">{fmt_eur(lnet)} netto pro Monat, 48 Monate</span></div>')
+def _price_rows(v, h):
+    kauf, lease = fmt_eur(v["kauf_netto"]), fmt_eur(v["leasing_ab_monat_netto"])
+    if not kauf and not lease:
+        return '<div class="price-line"><span class="price-label">Preis</span><span class="price-value price-ask">auf Anfrage</span></div>'
+    rows = []
+    rows.append(f'<div class="price-line"><span class="price-label">Kauf</span><span class="price-value">{kauf}</span><span class="price-net">netto</span></div>' if kauf else
+                '<div class="price-line"><span class="price-label">Kauf</span><span class="price-value price-ask">auf Anfrage</span></div>')
+    rows.append(f'<div class="price-line"><span class="price-label">Leasing</span><span class="price-value price-lease">ab {lease}</span><span class="price-net">pro Monat bei {v["leasing_laufzeit_monate"]} Monaten Laufzeit, netto. {h["leasing"]}</span></div>' if lease else
+                '<div class="price-line"><span class="price-label">Leasing</span><span class="price-value price-ask">auf Anfrage</span></div>')
+    rows.append(f'<div class="price-line"><span class="price-label">Miete</span><span class="price-value price-ask">{v["miete"]}</span></div>')
+    return "".join(rows)
 
 
 def price_html(slug):
-    if not PRICES_LIVE or not os.path.exists(PRICES_FILE):
+    m = load_prices()["modelle"].get(slug)
+    if not m:
         return "<!--price--><!--/price-->"
-    with open(PRICES_FILE, encoding="utf-8") as f:
-        p = json.load(f)["produkte"].get(slug)
-    if not p:
-        return "<!--price--><!--/price-->"
-    if p.get("varianten"):
-        inner = "".join(f'<div class="price-variant"><div class="price-variant-title">{v["name"]}</div>{_price_lines(v)}</div>' for v in p["varianten"])
+    h = load_prices()["hinweise"]
+    vs = m["varianten"]
+    out = ['<div class="price-block">']
+    if len(vs) > 1:
+        out.append('<div class="price-switch" role="tablist">')
+        for i, v in enumerate(vs):
+            out.append(f'<button type="button" role="tab" class="price-tab{" is-active" if i == 0 else ""}" aria-selected="{"true" if i == 0 else "false"}" data-variant="{v["id"]}">{v["name"]}</button>')
+        out.append('</div>')
+    for i, v in enumerate(vs):
+        title = f'<div class="price-variant-title">{v["name"]}</div>' if len(vs) > 1 else ""
+        out.append(f'<div class="price-variant" data-variant="{v["id"]}">{title}{_price_rows(v, h)}</div>')
+    if m["zubehoer"]:
+        out.append('<div class="price-acc"><div class="price-acc-title">Zubeh&ouml;r</div>')
+        rec = [z for z in m["zubehoer"] if z["empfohlen"]]
+        for z in m["zubehoer"]:
+            price = fmt_eur(z["preis_netto"]) or z["preis_netto"]
+            if z["empfohlen"]:
+                out.append(f'<div class="price-acc-item is-rec"><span>{z["name"]} <em>empfohlen</em></span><span>{price}</span></div>')
+            else:
+                label = f'alternativ {z["name"]}' if rec else z["name"]
+                out.append(f'<div class="price-acc-item"><span>{label}</span><span>{price}</span></div>')
+        if slug.startswith("gausium-"):
+            out.append('<p class="price-acc-note">Die Station ist nicht im Kaufpreis enthalten.</p>')
+        out.append('</div>')
+    out.append(f'<p class="price-note">{h["netto"]} {h["zielgruppe"]}</p>')
+    out.append('</div>')
+    if len(vs) > 1:
+        out.append('<script>(function(s){var b=s.previousElementSibling;b.classList.add("has-switch");b.querySelectorAll(".price-tab").forEach(function(t){t.addEventListener("click",function(){var id=t.getAttribute("data-variant");b.querySelectorAll(".price-tab").forEach(function(x){var on=x===t;x.classList.toggle("is-active",on);x.setAttribute("aria-selected",on)});b.querySelectorAll(".price-variant").forEach(function(v){v.hidden=v.getAttribute("data-variant")!==id})})});b.querySelector(".price-tab").click()})(document.currentScript)</script>')
+    return "<!--price-->" + "".join(out) + "<!--/price-->"
+
+
+def pricecard_html(slug):
+    m = load_prices()["modelle"].get(slug)
+    if not m:
+        return f"<!--pricecard:{slug}--><!--/pricecard-->"
+    vs = m["varianten"]
+    if all(fmt_eur(v["kauf_netto"]) is None for v in vs):
+        inner = '<span class="pc-line">Preis auf Anfrage</span>'
     else:
-        inner = _price_lines(p)
-    inner += '<p class="price-note">Zuz&uuml;glich Versand und Inbetriebnahme. Wartungspakete und Zubeh&ouml;r nach Wunsch im Angebot.</p>'
-    return '<!--price--><div class="price-block">' + inner + '</div><!--/price-->'
+        lines = []
+        for v in vs:
+            label = f'<span class="pc-var">{v["name"].split(" (")[0]}</span>' if len(vs) > 1 else ""
+            lines.append(f'<span class="pc-line">{label}<span class="pc-price"><strong>{fmt_eur(v["kauf_netto"])}</strong> netto</span></span>')
+        leases = [v["leasing_ab_monat_netto"] for v in vs if fmt_eur(v["leasing_ab_monat_netto"])]
+        if leases:
+            lines.append(f'<span class="pc-line pc-lease">Leasing ab {fmt_eur(min(leases))} pro Monat</span>')
+        inner = "".join(lines)
+    return f'<!--pricecard:{slug}--><span class="price-card">{inner}</span><!--/pricecard-->'
 
 
 def canonical_html(path_parts):
@@ -236,9 +289,8 @@ def process(path, check_only):
     content = STYLE_RE.sub(lambda m: m.group(1) + '\n<link rel="stylesheet" href="' + m.group(2) + 'assets/css/premium.css?v=' + PREMIUM_VERSION + '">' + '\n<link rel="stylesheet" href="' + m.group(2) + 'assets/css/theme.css?v=' + THEME_VERSION + '">', content, count=1)
     content = HERO_RE.sub(lambda m: m.group(1) + '  <a href="' + rel + 'index.html" class="hero-brand"><img src="' + rel + 'assets/img/logo/wordmark-original.png" alt="SapheraX" width="1607" height="508"></a>\n', content, count=1)
     content = PROTO_BANNER_RE.sub("", content)
-    # Fehlt die Preisdatei (z. B. im GitHub-Build), bleibt der bereits eingetragene Preisblock unveraendert.
-    if "<!--price-->" in content and (not PRICES_LIVE or os.path.exists(PRICES_FILE)):
-        content = PRICE_RE.sub(lambda m: price_html(slug), content, count=1)
+    content = PRICE_RE.sub(lambda m: price_html(slug), content, count=1)
+    content = PRICECARD_RE.sub(lambda m: pricecard_html(m.group(1)), content)
     content = CANONICAL_RE.sub(lambda m: canonical_html(parts[:-1]), content, count=1)
 
     if content != original:
