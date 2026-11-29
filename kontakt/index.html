@@ -66,11 +66,20 @@
       var statusEl = document.getElementById('contactFormStatus');
       var sxParams = new URLSearchParams(window.location.search);
       var sxProdukt = (sxParams.get('produkt') || '').replace(/[^A-Za-z0-9 ÄÖÜäöü]/g, '').slice(0, 60);
+      var sxMsg = form.querySelector('textarea[name="message"]');
+      var sxSubj = form.querySelector('input[name="_subject"]');
+      var sxBroschueren = { 'Handel': 'Einzelhandel', 'Industrie': 'Industrie und Logistik', 'Autohaus': 'Autohaus', 'Fitness': 'Fitness und Freizeit' };
       if (sxParams.get('anliegen') === 'angebot' && sxProdukt) {
-        var sxMsg = form.querySelector('textarea[name="message"]');
         if (sxMsg && !sxMsg.value) sxMsg.value = 'Bitte senden Sie mir ein Angebot für den ' + sxProdukt + ' (Kauf oder Leasing).';
-        var sxSubj = form.querySelector('input[name="_subject"]');
         if (sxSubj) sxSubj.value = 'Angebotsanfrage ' + sxProdukt + ' (Website)';
+      } else if (/^Broschuere /.test(sxProdukt)) {
+        var sxKey = sxProdukt.replace(/^Broschuere /, '');
+        var sxBro = sxBroschueren[sxKey] || sxKey;
+        if (sxMsg && !sxMsg.value) sxMsg.value = 'Bitte senden Sie mir die Broschüre ' + sxBro + ' zu.';
+        if (sxSubj) sxSubj.value = 'Broschürenanfrage ' + sxBro + ' (Website)';
+      } else if (sxProdukt) {
+        if (sxMsg && !sxMsg.value) sxMsg.value = 'Ich interessiere mich für eine Vorführung des ' + sxProdukt + '. Bitte melden Sie sich für eine Terminabstimmung.';
+        if (sxSubj) sxSubj.value = 'Anfrage Vorführung ' + sxProdukt + ' (Website)';
       }
       if (window.location.hash === '#gesendet') { statusEl.textContent = 'Danke! Ihre Nachricht wurde versendet. Wir melden uns zeitnah.'; }
       form.addEventListener('submit', function(e){
