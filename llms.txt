@@ -21,6 +21,7 @@
   - [DINERBOT T3](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t3/) - Lieferroboter mit geschlossener Kabine
   - [DINERBOT T8](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t8/) - kompakter Lieferroboter für schmale Wege
   - [DINERBOT T10](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t10/) - Servier- und Lieferroboter, intern auch "Sara" genannt
+  - [MARKETING BOT T10](https://www.sapherax.com/systeme-and-loesungen/marketing-bot-t10/) - Infopoint, Werbung und Wegweiser mit 23,8 Zoll Bildschirm, Preis auf Anfrage
   - [DINERBOT T11](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t11/) - Servier- und Lieferroboter für enge Gänge, intern auch "Lara" genannt
   - [DINERBOT T9](https://www.sapherax.com/systeme-and-loesungen/dinerbot-t9/)
   - [BUTLERBOT W3](https://www.sapherax.com/systeme-and-loesungen/butlerbot-w3/) - Mehretagenlieferer, intern auch "der Butler" genannt

@@ -295,3 +295,17 @@ header.site .btn-primary { position: relative; }
   .hero-home.hero-photo::before { aspect-ratio: 900 / 856; background-image: var(--hero-img-m); background-size: cover; background-position: center bottom; }
 }
 .hero-home.hero-photo .hero-postcard-tag { display: none; }
+.px-card dl { grid-template-columns: max-content 1fr; }
+
+/* Handy: Menueknopf im Format des SX Logos, drei Streifen exakt mittig */
+@media (max-width: 900px) {
+  header.site .nav-toggle {
+    width: 40px; height: 40px; flex: 0 0 40px; padding: 0; border: 0; border-radius: 22%;
+    font-size: 0; line-height: 0; color: transparent;
+    background:
+      linear-gradient(var(--sx-navy), var(--sx-navy)) center calc(50% - 6px) / 18px 2px no-repeat,
+      linear-gradient(var(--sx-navy), var(--sx-navy)) center center / 18px 2px no-repeat,
+      linear-gradient(var(--sx-navy), var(--sx-navy)) center calc(50% + 6px) / 18px 2px no-repeat,
+      rgba(255,255,255,.85);
+  }
+}

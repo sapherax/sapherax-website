@@ -45,6 +45,7 @@ GALLERY_SLUGS = {
     "transportroboter-s100", "transportroboter-s300",
     "kleenbot-c55", "dinerbot-t8", "dinerbot-t3",
     "gausium-phantas", "gausium-beetle", "gausium-mira", "gausium-marvel",
+    "marketing-bot-t10",
 }
 
 SOCIAL_LINKS = (
@@ -63,7 +64,7 @@ CLEANING_MENU = [("kleenbot-c30", "KLEENBOT C30"), ("kleenbot-c40", "KLEENBOT C4
                  ("gausium-marvel", "Gausium Marvel")]
 GASTRO_MENU = [("dinerbot-t3", "DINERBOT T3"), ("dinerbot-t8", "DINERBOT T8"), ("dinerbot-t9", "DINERBOT T9"),
                ("dinerbot-t10", "DINERBOT T10"), ("dinerbot-t11", "DINERBOT T11")]
-MARKETING_MENU = [("dinerbot-t10", "MARKETING BOT T10")]
+MARKETING_MENU = [("marketing-bot-t10", "MARKETING BOT T10")]
 ROOM_MENU = [("butlerbot-w3", "BUTLERBOT W3")]
 TRANSPORT_MENU = [("transportroboter-s100", "Transportroboter S100"), ("transportroboter-s300", "Transportroboter S300")]
 
@@ -179,7 +180,7 @@ PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
 STYLE_RE = re.compile(r'(<link rel="stylesheet" href="((?:\.\./)*)assets/css/style\.css[^"]*">)(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/premium\.css[^"]*">)?(?:\n<link rel="stylesheet" href="(?:\.\./)*assets/css/theme\.css[^"]*">)?')
 PREMIUM_VERSION = "20261129a"
-THEME_VERSION = "20261130b"
+THEME_VERSION = "20261130c"
 
 # Preise (Konzept Abschnitt 7): ausschliesslich aus data/preise.json, netto, nichts wird berechnet.
 # Marker im HTML:
@@ -452,7 +453,7 @@ KORB_NAMES = {
     "kleenbot-c30": "KEENON KLEENBOT C30", "kleenbot-c40": "KEENON KLEENBOT C40", "kleenbot-c55": "KEENON KLEENBOT C55",
     "gausium-phantas": "Gausium Phantas", "gausium-mira": "Gausium Mira", "gausium-beetle": "Gausium Beetle", "gausium-marvel": "Gausium Marvel",
     "dinerbot-t3": "KEENON DINERBOT T3", "dinerbot-t8": "KEENON DINERBOT T8", "dinerbot-t9": "KEENON DINERBOT T9",
-    "dinerbot-t10": "KEENON DINERBOT T10", "dinerbot-t11": "KEENON DINERBOT T11", "butlerbot-w3": "KEENON BUTLERBOT W3",
+    "dinerbot-t10": "KEENON DINERBOT T10", "marketing-bot-t10": "KEENON MARKETING BOT T10", "dinerbot-t11": "KEENON DINERBOT T11", "butlerbot-w3": "KEENON BUTLERBOT W3",
     "transportroboter-s100": "KEENON S100", "transportroboter-s300": "KEENON S300",
 }
 
