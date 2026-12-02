@@ -32,6 +32,7 @@
   - [Gausium Beetle](https://www.sapherax.com/systeme-and-loesungen/gausium-beetle/) - Kehrroboter für große Lager-, Logistik- und Produktionshallen
   - [Gausium Mira](https://www.sapherax.com/systeme-and-loesungen/gausium-mira/) - Kehr- und Scheuersaugroboter für Supermarkt, Handel und Industrie
   - [Gausium Marvel](https://www.sapherax.com/systeme-and-loesungen/gausium-marvel/) - Scheuersaugroboter für sehr große Flächen in Industrie und Logistik
+  - [Gausium Omnie](https://www.sapherax.com/systeme-and-loesungen/gausium-omnie/) - KI gestützter Scheuersaugroboter für große, belebte Flächen wie Supermarkt, Einkaufscenter, Bahnhof und Flughafen
   - [Transportroboter S100](https://www.sapherax.com/systeme-and-loesungen/transportroboter-s100/)
   - [Transportroboter S300](https://www.sapherax.com/systeme-and-loesungen/transportroboter-s300/)
 - [Praxisvideos](https://www.sapherax.com/videos/): Produktvideos und Praxisbeispiele je System

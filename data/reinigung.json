@@ -1,6 +1,6 @@
 {
   "stand": "2026-11-29",
-  "quellen": "KEENON Datenblaetter C30, C40, C55 (assets/downloads), oeffentliche Gausium Herstellerangaben, Konzept Abschnitt 7 (Phantas Extra), SapheraX Industrie Broschuere Seite 5",
+  "quellen": "KEENON Datenblaetter C30, C40, C55 (assets/downloads), oeffentliche Gausium Herstellerangaben, Konzept Abschnitt 7 (Phantas Extra), SapheraX Industrie Broschuere Seite 5, oeffentliche Gausium Broschuere und gausium.com/specs/omnie (Omnie)",
   "richtwert_hinweis": "Richtwert SapheraX: etwa 40 bis 50 Prozent der theoretischen Flächenleistung. Der reale Wert hängt von Grundriss, Hindernissen und Verschmutzung ab.",
   "klassen": [
     {
@@ -222,6 +222,50 @@
         "bis-3000": 2,
         "3000-8000": 3,
         "ueber-8000": 3,
+        "aussen": 1,
+        "buero": 1
+      },
+      "ergaenzt": false,
+      "boeden": {
+        "beton": 1,
+        "fliesen": 1,
+        "pvc": 1,
+        "parkett": 0,
+        "teppich": 0
+      }
+    },
+    {
+      "id": "gausium-omnie",
+      "seite": "gausium-omnie",
+      "preis": [
+        "gausium-omnie",
+        "omnie"
+      ],
+      "name": "Gausium Omnie",
+      "kurz": "Omnie",
+      "funktionen": "Schrubben, Kehren, Staubwischen",
+      "leistung_theoretisch": "bis 2.621 m²/h (Schrubben)",
+      "leistung_real": "etwa 1.050 bis 1.310 m²/h",
+      "real_quelle": "richtwert",
+      "flaeche_ladung": "keine Herstellerangabe",
+      "gang": "80 cm",
+      "boden": "Naturstein, Kunststein, Fliesen, Beton, PVC, Epoxid",
+      "laufzeit": "Schrubben bis 3 h, Kehren bis 8 h",
+      "ladezeit": "2 h",
+      "einsatzort": "innen",
+      "einsatz": "Supermarkt, Einkaufscenter, Bahnhof und Flughafen, Produktion",
+      "klassen": [
+        "3000-8000",
+        "ueber-8000"
+      ],
+      "auswahl": {
+        "staub": 2,
+        "haftend": 3,
+        "nass": 3,
+        "gang": 2,
+        "bis-3000": 1,
+        "3000-8000": 3,
+        "ueber-8000": 2,
         "aussen": 1,
         "buero": 1
       },
@@ -472,6 +516,7 @@
     "gausium-phantas",
     "gausium-mira",
     "gausium-marvel",
+    "gausium-omnie",
     "kleenbot-c55",
     "gausium-beetle",
     "gausium-beetle-2-0"

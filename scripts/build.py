@@ -44,7 +44,7 @@ GALLERY_SLUGS = {
     "kleenbot-c30", "kleenbot-c40", "butlerbot-w3",
     "transportroboter-s100", "transportroboter-s300",
     "kleenbot-c55", "dinerbot-t8", "dinerbot-t3",
-    "gausium-phantas", "gausium-beetle", "gausium-mira", "gausium-marvel",
+    "gausium-phantas", "gausium-beetle", "gausium-mira", "gausium-marvel", "gausium-omnie",
     "marketing-bot-t10",
 }
 
@@ -61,7 +61,7 @@ SOCIAL_LINKS = (
 # Megamenue Systeme & Loesungen: (Ordner der Modellseite, Anzeigename). Vorschaubilder liegen in assets/img/menu/<ordner>.webp
 CLEANING_MENU = [("kleenbot-c30", "KLEENBOT C30"), ("kleenbot-c40", "KLEENBOT C40"), ("kleenbot-c55", "KLEENBOT C55"),
                  ("gausium-phantas", "Gausium Phantas"), ("gausium-mira", "Gausium Mira"), ("gausium-beetle", "Gausium Beetle"),
-                 ("gausium-marvel", "Gausium Marvel")]
+                 ("gausium-marvel", "Gausium Marvel"), ("gausium-omnie", "Gausium Omnie")]
 GASTRO_MENU = [("dinerbot-t3", "DINERBOT T3"), ("dinerbot-t8", "DINERBOT T8"), ("dinerbot-t9", "DINERBOT T9"),
                ("dinerbot-t10", "DINERBOT T10"), ("dinerbot-t11", "DINERBOT T11")]
 MARKETING_MENU = [("marketing-bot-t10", "MARKETING BOT T10")]
@@ -451,7 +451,7 @@ def flyer_html(slug, rel):
 KORB_RE = re.compile(r'<!--korb-->.*?<!--/korb-->', re.S)
 KORB_NAMES = {
     "kleenbot-c30": "KEENON KLEENBOT C30", "kleenbot-c40": "KEENON KLEENBOT C40", "kleenbot-c55": "KEENON KLEENBOT C55",
-    "gausium-phantas": "Gausium Phantas", "gausium-mira": "Gausium Mira", "gausium-beetle": "Gausium Beetle", "gausium-marvel": "Gausium Marvel",
+    "gausium-phantas": "Gausium Phantas", "gausium-mira": "Gausium Mira", "gausium-beetle": "Gausium Beetle", "gausium-marvel": "Gausium Marvel", "gausium-omnie": "Gausium Omnie",
     "dinerbot-t3": "KEENON DINERBOT T3", "dinerbot-t8": "KEENON DINERBOT T8", "dinerbot-t9": "KEENON DINERBOT T9",
     "dinerbot-t10": "KEENON DINERBOT T10", "marketing-bot-t10": "KEENON MARKETING BOT T10", "dinerbot-t11": "KEENON DINERBOT T11", "butlerbot-w3": "KEENON BUTLERBOT W3",
     "transportroboter-s100": "KEENON S100", "transportroboter-s300": "KEENON S300",
