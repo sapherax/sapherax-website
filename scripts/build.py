@@ -59,9 +59,9 @@ SOCIAL_LINKS = (
 
 
 # Megamenue Systeme & Loesungen: (Ordner der Modellseite, Anzeigename). Vorschaubilder liegen in assets/img/menu/<ordner>.webp
-CLEANING_MENU = [("kleenbot-c30", "KLEENBOT C30"), ("kleenbot-c40", "KLEENBOT C40"), ("kleenbot-c55", "KLEENBOT C55"),
-                 ("gausium-phantas", "Gausium Phantas"), ("gausium-mira", "Gausium Mira"), ("gausium-beetle", "Gausium Beetle"),
-                 ("gausium-marvel", "Gausium Marvel"), ("gausium-omnie", "Gausium Omnie")]
+CLEANING_MENU = [("kleenbot-c30", "KLEENBOT C30"), ("kleenbot-c40", "KLEENBOT C40"), ("gausium-phantas", "Gausium Phantas"),
+                 ("gausium-beetle", "Gausium Beetle"), ("gausium-mira", "Gausium Mira"), ("kleenbot-c55", "KLEENBOT C55"),
+                 ("gausium-omnie", "Gausium Omnie"), ("gausium-marvel", "Gausium Marvel")]
 GASTRO_MENU = [("dinerbot-t3", "DINERBOT T3"), ("dinerbot-t8", "DINERBOT T8"), ("dinerbot-t9", "DINERBOT T9"),
                ("dinerbot-t10", "DINERBOT T10"), ("dinerbot-t11", "DINERBOT T11")]
 MARKETING_MENU = [("marketing-bot-t10", "MARKETING BOT T10")]
