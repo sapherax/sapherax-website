@@ -1,6 +1,6 @@
 {
   "stand": "Preisliste November 2026",
-  "quelle": "Konzept Website Redesign, Abschnitt 7",
+  "quelle": "Konzept Website Redesign, Abschnitt 7, C55 aus Preisliste November 2026 (02.12.2026)",
   "mwst_anzeige": "netto",
   "hinweise": {
     "netto": "Alle Preise netto zzgl. MwSt.",
@@ -51,8 +51,8 @@
         {
           "id": "c55",
           "name": "KEENON KLEENBOT C55",
-          "kauf_netto": "auf Anfrage",
-          "leasing_ab_monat_netto": "auf Anfrage",
+          "kauf_netto": 19999,
+          "leasing_ab_monat_netto": 475,
           "leasing_laufzeit_monate": 48,
           "miete": "auf Anfrage"
         }
