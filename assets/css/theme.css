@@ -118,8 +118,9 @@ footer.site .footer-col a:hover { color: var(--sx-cyan); }
 
 /* ---------- Startseite Schritt 2: Integration, Industrie ---------- */
 .ix-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 36px; }
-@media (max-width: 600px) { .ix-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .ix-card { padding: 18px 16px; } .ix-card h3 { font-size: 16px; } .ix-card p { font-size: 14px; } }
-.ix-card { background: #fff; border: 1px solid var(--silver-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 24px 22px; border-top: 3px solid var(--sx-cyan); }
+@media (max-width: 600px) { .ix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ix-card { padding: 18px 16px; } .ix-card h3 { font-size: 16px; } .ix-card p { font-size: 14px; } }
+@media (max-width: 420px) { .ix-grid { grid-template-columns: 1fr; } }
+.ix-card { min-width: 0; overflow-wrap: break-word; hyphens: auto; background: #fff; border: 1px solid var(--silver-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 24px 22px; border-top: 3px solid var(--sx-cyan); }
 .ix-card h3 { font-size: 18px; margin: 0 0 8px; }
 .ix-card p { margin: 0; font-size: 15px; line-height: 1.55; }
 .ix-links { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
