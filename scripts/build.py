@@ -59,8 +59,8 @@ SOCIAL_LINKS = (
 
 
 # Megamenue Systeme & Loesungen: (Ordner der Modellseite, Anzeigename). Vorschaubilder liegen in assets/img/menu/<ordner>.webp
-CLEANING_MENU = [("kleenbot-c30", "KLEENBOT C30"), ("kleenbot-c40", "KLEENBOT C40"), ("gausium-phantas", "Gausium Phantas"),
-                 ("gausium-beetle", "Gausium Beetle"), ("gausium-mira", "Gausium Mira"), ("kleenbot-c55", "KLEENBOT C55"),
+CLEANING_MENU = [("kleenbot-c30", "KLEENBOT C30"), ("kleenbot-c40", "KLEENBOT C40"), ("kleenbot-c55", "KLEENBOT C55"),
+                 ("gausium-phantas", "Gausium Phantas"), ("gausium-beetle", "Gausium Beetle"), ("gausium-mira", "Gausium Mira"),
                  ("gausium-omnie", "Gausium Omnie"), ("gausium-marvel", "Gausium Marvel")]
 GASTRO_MENU = [("dinerbot-t3", "DINERBOT T3"), ("dinerbot-t8", "DINERBOT T8"), ("dinerbot-t9", "DINERBOT T9"),
                ("dinerbot-t10", "DINERBOT T10"), ("dinerbot-t11", "DINERBOT T11")]
@@ -372,7 +372,7 @@ def auswahl_html(rel):
     d = load_clean()
     ms = _tabellen_modelle()
     dots = {3: "●●●", 2: "●●", 1: "●"}
-    head = "".join(f'<th scope="col"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["kurz"]}</a></th>' for m in ms)
+    head = "".join(f'<th scope="col"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["kurz"].replace("KLEENBOT ", "KLEENBOT<br>")}</a></th>' for m in ms)
     body = ""
     for z in d["auswahl_zeilen"]:
         cells = "".join(f'<td class="dots-{m["auswahl"][z["id"]]}">{dots[m["auswahl"][z["id"]]]}</td>' for m in ms)
@@ -403,7 +403,7 @@ def vergleich_html(rel):
             ("Flächenleistung real", "leistung_real"), ("Fläche pro Akkuladung", "flaeche_ladung"),
             ("Schmalster Gang", "gang"), ("Bodenbeläge", "boden"), ("Laufzeit", "laufzeit"), ("Ladezeit", "ladezeit"), ("Einsatzort", "einsatzort")]
     head = '<th scope="col">Daten</th>' + "".join(
-        f'<th scope="col"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["kurz"]}</a></th>' for m in ms)
+        f'<th scope="col"><a href="{rel}systeme-and-loesungen/{m["seite"]}/index.html">{m["kurz"].replace("KLEENBOT ", "KLEENBOT<br>")}</a></th>' for m in ms)
     body = ""
     for label, key in rows:
         body += f'<tr><th scope="row">{label}</th>' + "".join(f'<td>{m[key]}</td>' for m in ms) + '</tr>'
