@@ -153,7 +153,7 @@ def footer_html(rel):
         '  <div class="wrap legal">\n'
         '    <span>&copy; 2026 SapheraX Systems GmbH</span>\n'
         '    <span class="legal-links">'
-        f'<a href="{rel}kontakt/agb/index.html">AGB</a><a href="{rel}kontakt/impressum/index.html">Impressum</a><a href="{rel}kontakt/datenschutz/index.html">Datenschutz</a><a href="{rel}kontakt/bild-und-medienachweis/index.html">Bild- und Mediennachweise</a></span>\n'
+        f'<a href="{rel}kontakt/agb/index.html">AGB</a><a href="{rel}kontakt/impressum/index.html">Impressum</a><a href="{rel}kontakt/datenschutz/index.html">Datenschutz</a><a href="{rel}kontakt/bild-und-medienachweis/index.html">Bild- und Mediennachweise</a><a href="#cookie-einstellungen" class="sx-consent-manage">Cookie-Einstellungen</a></span>\n'
         '  </div>\n'
         '</footer>'
     )
@@ -164,8 +164,103 @@ def scripts_html(rel, slug):
     if slug in GALLERY_SLUGS:
         lines.append(f'<script src="{rel}assets/js/gallery.js" defer></script>')
     lines.append(f'<script src="{rel}assets/js/korb.js?v=20261129a" defer></script>')
-    lines.append(f'<script src="{rel}assets/js/consent.js" defer></script>')
+    lines.append(f'<script src="{rel}assets/js/consent.js?v={CONSENT_VERSION}" defer></script>')
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# Tracking (Google Tag Manager mit Consent Mode v2). EINZIGE Stelle fuer die IDs.
+#   GTM_ID: Container ID aus dem Tag Manager. Solange hier der Platzhalter steht,
+#           wird nichts von Google geladen (nur die Consent Standardwerte).
+#   GA4 (G-1238FGVCZ5) und die Ads Conversion (AW-.../Label) werden NICHT im Code
+#   eingebunden, sondern im Tag Manager als Tags angelegt (Ausloeser: Seitenaufruf /kontakt/danke/
+#   mit form=termin oder Ereignis formular_gesendet). Die Werte hier nur zur Info.
+# Nach dem Eintragen: python scripts/build.py ausfuehren, dann alle Seiten hochladen.
+# ---------------------------------------------------------------------------
+GTM_ID = "GTM-T75RMP3L"
+GA4_ID_INFO = "G-1238FGVCZ5"          # nur Info, wird im Tag Manager eingetragen
+ADS_CONVERSION_INFO = "AW-18620182905/GiYJCN6cl8cdEPni5a5F"  # "Anfrage Machbarkeitsanalyse", nur Info, wird im Tag Manager eingetragen
+# False: Tag Manager laedt immer, Google Tags halten sich an Consent Mode (so beauftragt).
+# True:  Tag Manager laedt erst nach "Akzeptieren" (strenger, siehe PRUEFEN Hinweis in der Datenschutzerklaerung).
+GTM_NUR_NACH_EINWILLIGUNG = False
+CONSENT_KEY = "sx_consent_external"   # muss zu assets/js/consent.js passen
+CONSENT_VERSION = "20261207a"
+
+
+def gtm_active():
+    return bool(re.fullmatch(r"GTM-[A-Z0-9]{4,}", GTM_ID)) and "XXXX" not in GTM_ID
+
+
+def tracking_head_html():
+    # Consent Mode v2: Standard ist alles abgelehnt. Eine gespeicherte Zustimmung
+    # wird sofort wieder angewendet, bevor der Tag Manager laedt.
+    # window.sxLoadGtm laedt den Tag Manager genau einmal. consent.js ruft es bei
+    # "Akzeptieren" auf (wichtig, wenn GTM_NUR_NACH_EINWILLIGUNG = True).
+    granted = f"(function(){{try{{return localStorage.getItem('{CONSENT_KEY}')==='granted'}}catch(e){{return false}}}})()"
+    js = (
+        "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});"
+        "gtag('set','ads_data_redaction',true);"
+        f"var sxGranted={granted};"
+        "if(sxGranted){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}"
+    )
+    if gtm_active():
+        js += (
+            "window.sxLoadGtm=function(){if(window.sxGtmLoaded)return;window.sxGtmLoaded=true;"
+            "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+            "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+            "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+            f"}})(window,document,'script','dataLayer','{GTM_ID}');}};"
+            + ("if(sxGranted){window.sxLoadGtm();}" if GTM_NUR_NACH_EINWILLIGUNG else "window.sxLoadGtm();")
+        )
+    return f"<!--sx-tracking--><script>{js}</script><!--/sx-tracking-->"
+
+
+def tracking_body_html():
+    inner = ""
+    if gtm_active() and not GTM_NUR_NACH_EINWILLIGUNG:
+        inner = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
+                 'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>')
+    return f"<!--sx-gtm-ns-->{inner}<!--/sx-gtm-ns-->"
+
+
+# Cookie Banner: der erste Satz bleibt je Seite wie er ist, der Satz zu Google kommt zentral dazu.
+BANNER_GOOGLE = "Mit Ihrer Einwilligung nutzen wir au&szlig;erdem Google Analytics und Google Ads, um zu messen, wie Besucher uns finden."
+BANNER_DEFAULT = "Diese Seite bindet einen Live-Chat (tawk.to) ein, der Daten an externe Server &uuml;bertragen kann."
+
+
+def banner_html(rel, first):
+    return (
+        '<div id="sx-consent-banner" class="consent-banner" style="display:none"><div class="consent-banner-inner">'
+        f'<p>{first} {BANNER_GOOGLE} <a href="{rel}kontakt/datenschutz/index.html">Mehr in der Datenschutzerkl&auml;rung</a>.</p>'
+        '<div class="consent-banner-actions"><button id="sx-consent-decline" type="button" class="btn btn-secondary">Nur notwendige</button>'
+        '<button id="sx-consent-accept" type="button" class="btn btn-primary">Akzeptieren</button></div></div></div>'
+    )
+
+
+BANNER_RE = re.compile(r'<div id="sx-consent-banner".*?<p>(.*?) (?:' + re.escape(BANNER_GOOGLE) + r' )?<a href="[^"]*">Mehr in der Datenschutzerkl.*?</div></div></div>', re.S)
+TRACK_HEAD_RE = re.compile(r'<!--sx-tracking-->.*?<!--/sx-tracking-->', re.S)
+TRACK_BODY_RE = re.compile(r'<!--sx-gtm-ns-->.*?<!--/sx-gtm-ns-->', re.S)
+CHARSET_RE = re.compile(r'<meta charset="UTF-8">')
+BODY_RE = re.compile(r'<body[^>]*>')
+
+
+def apply_tracking(content, rel):
+    head = tracking_head_html()
+    if TRACK_HEAD_RE.search(content):
+        content = TRACK_HEAD_RE.sub(lambda m: head, content, count=1)
+    else:
+        content = CHARSET_RE.sub(lambda m: m.group(0) + "\n" + head, content, count=1)
+    body = tracking_body_html()
+    if TRACK_BODY_RE.search(content):
+        content = TRACK_BODY_RE.sub(lambda m: body, content, count=1)
+    else:
+        content = BODY_RE.sub(lambda m: m.group(0) + "\n" + body, content, count=1)
+    if BANNER_RE.search(content):
+        content = BANNER_RE.sub(lambda m: banner_html(rel, m.group(1)), content, count=1)
+    else:
+        content = TRACK_BODY_RE.sub(lambda m: m.group(0) + "\n" + banner_html(rel, BANNER_DEFAULT), content, count=1)
+    return content
 
 
 HEADER_RE = re.compile(r'<header class="site">.*?</header>', re.DOTALL)
@@ -173,7 +268,7 @@ FOOTER_RE = re.compile(r'<footer class="site">.*?</footer>', re.DOTALL)
 SCRIPTS_RE = re.compile(
     r'(?:<script src="(?:\.\./)*assets/js/gallery\.js"[^>]*></script>\s*)?'
     r'(?:<script src="(?:\.\./)*assets/js/korb\.js[^"]*"[^>]*></script>\s*)?'
-    r'<script src="(?:\.\./)*assets/js/consent\.js"[^>]*></script>'
+    r'<script src="(?:\.\./)*assets/js/consent\.js[^"]*"[^>]*></script>'
 )
 HERO_RE = re.compile(r'(<section class="hero[^"]*"[^>]*>\n)(?:[ \t]*<a href="[^"]*" class="hero-brand">.*?</a>\n)?')
 PROTO_BANNER_RE = re.compile(r'[ \t]*<div class="proto-banner">.*?</div>\n?', re.DOTALL)
@@ -507,6 +602,7 @@ def process(path, check_only):
     content = AUSWAHL_RE.sub(lambda m: auswahl_html(rel), content, count=1)
     content = VERGLEICH_RE.sub(lambda m: vergleich_html(rel), content, count=1)
     content = CANONICAL_RE.sub(lambda m: canonical_html(parts[:-1]), content, count=1)
+    content = apply_tracking(content, rel)
 
     if content != original:
         if check_only:
