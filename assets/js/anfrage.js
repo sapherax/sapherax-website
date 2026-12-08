@@ -123,7 +123,17 @@
 
   // Einstieg von anderen Seiten: ?branche=reinigung setzt die Branche und überspringt die Frage
   var params = new URLSearchParams(window.location.search);
-  var quelle = params.get("quelle") || (document.referrer ? document.referrer.replace(/^https?:\/\/[^/]+/, "") : "");
+  // Werbe Parameter (gclid, utm_...) nicht ueber die Quelle mitschicken. Die kommen nur mit Einwilligung ueber consent.js.
+  function ohneWerbeParameter(path) {
+    try {
+      var u = new URL(path, window.location.origin);
+      Array.from(u.searchParams.keys()).forEach(function (k) {
+        if (/^(gclid|gbraid|wbraid|fbclid|msclkid|utm_.*)$/.test(k)) u.searchParams.delete(k);
+      });
+      return u.pathname + u.search + u.hash;
+    } catch (e) { return path.split("?")[0]; }
+  }
+  var quelle = params.get("quelle") || (document.referrer ? ohneWerbeParameter(document.referrer.replace(/^https?:\/\/[^/]+/, "")) : "");
   if (quelle) form.querySelector('input[name="Quelle"]').value = "Terminseite, von " + quelle;
   var b = params.get("branche");
   if (b && MAP[b]) {
@@ -188,8 +198,9 @@
       })
       .then(function (data) {
         if (data && String(data.success) === "false") throw new Error(data.message || "send failed");
-        showDone(termin);
         if (window.dataLayer) window.dataLayer.push({ event: "anfrage_gesendet", wunsch: termin ? "Termin" : "Rückruf" });
+        // Weiter auf die Dankeseite (Conversion Ziel), bei Terminwunsch mit Buchungskalender
+        window.location.href = "../danke/index.html?form=termin" + (termin ? "&wunsch=termin" : "");
       })
       .catch(function (err) {
         var m = err && err.message ? err.message : "";
@@ -205,11 +216,10 @@
           errorEl.hidden = false;
           return;
         }
-        // Ausweichweg: normaler Formularversand, danach zurück auf diese Seite
-        var nxt = document.createElement("input");
-        nxt.type = "hidden"; nxt.name = "_next";
-        nxt.value = window.location.href.split("#")[0].split("?")[0] + (termin ? "#termin" : "#danke");
-        form.appendChild(nxt);
+        // Ausweichweg: normaler Formularversand, danach auf die Dankeseite
+        var nxt = form.querySelector('input[name="_next"]');
+        if (!nxt) { nxt = document.createElement("input"); nxt.type = "hidden"; nxt.name = "_next"; form.appendChild(nxt); }
+        nxt.value = "https://www.sapherax.com/kontakt/danke/?form=termin" + (termin ? "&wunsch=termin" : "");
         form.submit();
       });
   });
