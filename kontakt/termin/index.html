@@ -48,11 +48,7 @@
 </section>
 <section class="alt" id="anfrage">
   <div class="wrap">
-    <form class="quiz contact" id="quizForm" action="https://formsubmit.co/info@sapherax.com" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="Anfrage Machbarkeitsanalyse (Website)">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://www.sapherax.com/kontakt/danke/?form=termin">
+    <form class="quiz contact" id="quizForm" action="#" method="POST" novalidate>
       <input type="hidden" name="Quelle" value="Terminseite">
       <input type="hidden" name="Fragen" value="beantwortet">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -200,8 +196,8 @@
           <label class="quiz-option"><input type="radio" name="Wunsch" value="Termin online buchen"><span>Ich buche selbst einen Termin im Kalender</span></label>
         </div>
         <div class="form-2"><div><label for="q-firma">Firma oder Einrichtung<span class="req">*</span></label><input id="q-firma" type="text" name="Firma" placeholder="Ihr Unternehmen" required></div><div><label for="q-mail">E-Mail<span class="req">*</span></label><input id="q-mail" type="email" name="email" placeholder="name@firma.de" required></div></div>
-        <div class="form-2"><div><label for="q-name">Name<span class="req" data-req="rueckruf">*</span></label><input id="q-name" type="text" name="Name" placeholder="Ihr Name" data-req="rueckruf" required></div><div><label for="q-tel">Telefon<span class="req" data-req="rueckruf">*</span></label><input id="q-tel" type="tel" name="Telefon" placeholder="Für den Rückruf" data-req="rueckruf" required></div></div>
-        <div class="form-2"><div><label for="q-ort">PLZ und Ort<span class="req" data-req="rueckruf">*</span></label><input id="q-ort" type="text" name="Ort" placeholder="z. B. 56068 Koblenz" data-req="rueckruf" required></div><div class="quiz-only-rueckruf"><label for="q-zeit">Beste Zeit für einen Rückruf</label><select id="q-zeit" name="Rueckrufzeit"><option value="">Egal</option><option>Vormittags</option><option>Nachmittags</option></select></div></div>
+        <div class="form-2"><div><label for="q-name">Name<span class="req">*</span></label><input id="q-name" type="text" name="Name" placeholder="Ihr Name" required></div><div><label for="q-tel">Telefon<span class="req">*</span></label><input id="q-tel" type="tel" name="Telefon" placeholder="Für den Rückruf" required></div></div>
+        <div class="form-2"><div><label for="q-ort">PLZ und Ort<span class="req">*</span></label><input id="q-ort" type="text" name="Ort" placeholder="z. B. 56068 Koblenz" required></div><div class="quiz-only-rueckruf"><label for="q-zeit">Beste Zeit für einen Rückruf</label><select id="q-zeit" name="Rueckrufzeit"><option value="">Egal</option><option>Vormittags</option><option>Nachmittags</option></select></div></div>
         <div><label for="q-msg"><span class="quiz-msg-label">Ihre Mitteilung an uns</span><span class="req" data-req="skip" hidden>*</span></label><textarea id="q-msg" name="Nachricht" placeholder="Optional: Was sollen wir noch wissen?"></textarea></div>
         <p class="form-note quiz-only-termin" hidden>Im nächsten Schritt wählen Sie einen freien Termin im Microsoft Kalender. Bitte verwenden Sie dort dieselbe E-Mail-Adresse.</p>
         <p class="form-note">Ihre Angaben nutzen wir nur, um Ihre Anfrage zu bearbeiten. Mehr in der <a href="../../kontakt/datenschutz/index.html">Datenschutzerklärung</a>.</p>
@@ -225,7 +221,8 @@
     <p style="font-size:13px;color:var(--text-muted);margin-top:24px">Nur eine kurze Frage? Nutzen Sie unser <a href="../../kontakt/index.html">Kontaktformular</a> oder schreiben Sie an info@sapherax.com.</p>
   </div>
 </section>
-<script src="../../assets/js/anfrage.js?v=20261207a" defer></script>
+<script src="../../assets/js/hubspot.js?v=20261211a" defer></script>
+<script src="../../assets/js/anfrage.js?v=20261211a" defer></script>
 
 <footer class="site">
   <div class="wrap footer-grid">

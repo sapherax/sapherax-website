@@ -1,5 +1,5 @@
 /* Schrittweiser Fragenkatalog auf der Terminseite (kostenlose Machbarkeitsanalyse).
-   Ohne JavaScript bleibt das Formular vollständig sichtbar und absendbar. */
+   Versand an HubSpot über assets/js/hubspot.js (Feldnamen und Wertezuordnungen dort). */
 (function () {
   var form = document.getElementById("quizForm");
   if (!form) return;
@@ -96,7 +96,8 @@
     });
   });
 
-  // Kontaktschritt: Pflichtfelder je nach Weg (Rückruf oder Termin) und ob Fragen übersprungen wurden
+  // Kontaktschritt: Firma, E-Mail, Name, Telefon und Ort sind immer Pflicht.
+  // Die Nachricht wird Pflicht, wenn die Fragen übersprungen wurden.
   var submitBtn = lastStep.querySelector(".quiz-submit");
   var msg = lastStep.querySelector('textarea[name="Nachricht"]');
   var msgLabel = lastStep.querySelector(".quiz-msg-label");
@@ -107,8 +108,6 @@
   function applyMode() {
     var m = mode();
     var skipped = fragenField.value === "übersprungen";
-    Array.prototype.forEach.call(lastStep.querySelectorAll('input[data-req="rueckruf"]'), function (el) { el.required = m === "rueckruf"; });
-    Array.prototype.forEach.call(lastStep.querySelectorAll('.req[data-req="rueckruf"]'), function (el) { el.hidden = m !== "rueckruf"; });
     Array.prototype.forEach.call(lastStep.querySelectorAll(".quiz-only-rueckruf"), function (el) { el.hidden = m !== "rueckruf"; });
     Array.prototype.forEach.call(lastStep.querySelectorAll(".quiz-only-termin"), function (el) { el.hidden = m !== "termin"; });
     msg.required = skipped;
@@ -180,47 +179,40 @@
     }
     errorEl.hidden = true;
     var termin = mode() === "termin";
-    // Mehrfachauswahl als ein Textfeld senden (eine Zeile je Frage in der E-Mail)
-    var fd = new FormData(form);
-    Array.prototype.forEach.call(form.querySelectorAll('.quiz-step[data-type="checkbox"]'), function (st) {
-      var name = st.getAttribute("data-name");
-      var vals = Array.prototype.map.call(st.querySelectorAll('input[type="checkbox"]:checked'), function (c) { return c.value; });
-      fd.delete(name);
-      fd.set(name, vals.join(", "));
-    });
+    // Weiter auf die Dankeseite (Conversion Ziel), bei Terminwunsch mit Buchungskalender
+    var danke = "../danke/index.html?form=termin" + (termin ? "&wunsch=termin" : "");
+
+    // Honeypot ausgefüllt: nichts senden, trotzdem auf die Dankeseite
+    var honey = form.querySelector('input[name="_honey"]');
+    if (honey && honey.value) { window.location.href = danke; return; }
+
+    var hs = window.sxHubspot;
+    if (!hs) { errorEl.textContent = "Senden hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@sapherax.com."; errorEl.hidden = false; return; }
+    var cfg = hs.config;
+    var skipped = fragenField.value === "übersprungen";
+    function werte(name) {
+      return Array.prototype.map.call(form.querySelectorAll('[name="' + name + '"]'), function (el) {
+        if (el.type === "radio" || el.type === "checkbox") return el.checked ? el.value : "";
+        return el.value;
+      }).filter(function (v) { return v; });
+    }
+    var felder = { web_anfrageart: "termin" };
+    Object.keys(cfg.text.termin).forEach(function (name) { felder[cfg.text.termin[name]] = werte(name).join(" "); });
+    var auswahlNamen = (skipped ? [] : cfg.fragen).concat(["Wunsch"], termin ? [] : ["Rueckrufzeit"]);
+    auswahlNamen.forEach(function (name) { felder[cfg.auswahl[name].feld] = hs.auswahl(name, werte(name)); });
+    var quelleField = form.querySelector('input[name="Quelle"]');
+    felder.web_quelle = (quelleField ? quelleField.value : "Terminseite") + (skipped ? ", Fragen übersprungen" : "");
+
     submitBtn.disabled = true;
-    // formsubmit.co nimmt Anfragen per JavaScript nur über den ajax Pfad an
-    var url = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
-    fetch(url, { method: "POST", headers: { Accept: "application/json" }, body: fd })
-      .then(function (res) {
-        if (!res.ok) throw new Error("send failed");
-        return res.json();
-      })
-      .then(function (data) {
-        if (data && String(data.success) === "false") throw new Error(data.message || "send failed");
+    hs.send("termin", felder)
+      .then(function () {
         if (window.dataLayer) window.dataLayer.push({ event: "anfrage_gesendet", wunsch: termin ? "Termin" : "Rückruf" });
-        // Weiter auf die Dankeseite (Conversion Ziel), bei Terminwunsch mit Buchungskalender
-        window.location.href = "../danke/index.html?form=termin" + (termin ? "&wunsch=termin" : "");
+        window.location.href = danke;
       })
-      .catch(function (err) {
-        var m = err && err.message ? err.message : "";
+      .catch(function () {
         submitBtn.disabled = false;
-        if (/activat/i.test(m)) {
-          errorEl.textContent = "Das Formular ist beim Versanddienst noch nicht freigeschaltet. Bitte schreiben Sie uns vorerst an info@sapherax.com.";
-          errorEl.hidden = false;
-          if (window.console) console.warn("FormSubmit:", m);
-          return;
-        }
-        if (window.location.protocol === "file:") {
-          errorEl.textContent = "Test aus einer lokalen Datei: Der Versanddienst nimmt nur Anfragen von einer Webadresse an. Bitte über die Vorschau im Internet testen.";
-          errorEl.hidden = false;
-          return;
-        }
-        // Ausweichweg: normaler Formularversand, danach auf die Dankeseite
-        var nxt = form.querySelector('input[name="_next"]');
-        if (!nxt) { nxt = document.createElement("input"); nxt.type = "hidden"; nxt.name = "_next"; form.appendChild(nxt); }
-        nxt.value = "https://www.sapherax.com/kontakt/danke/?form=termin" + (termin ? "&wunsch=termin" : "");
-        form.submit();
+        errorEl.textContent = cfg.fehlertext;
+        errorEl.hidden = false;
       });
   });
 })();
