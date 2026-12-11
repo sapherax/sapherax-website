@@ -182,12 +182,10 @@
     // Weiter auf die Dankeseite (Conversion Ziel), bei Terminwunsch mit Buchungskalender
     var danke = "../danke/index.html?form=termin" + (termin ? "&wunsch=termin" : "");
 
-    // Honeypot ausgefüllt: nichts senden, trotzdem auf die Dankeseite
-    var honey = form.querySelector('input[name="_honey"]');
-    if (honey && honey.value) { window.location.href = danke; return; }
-
     var hs = window.sxHubspot;
     if (!hs) { errorEl.textContent = "Senden hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@sapherax.com."; errorEl.hidden = false; return; }
+    // Spamfeld ausgefüllt: nichts senden, trotzdem auf die Dankeseite
+    if (hs.istSpam(form)) { window.location.href = danke; return; }
     var cfg = hs.config;
     var skipped = fragenField.value === "übersprungen";
     function werte(name) {
