@@ -122,6 +122,9 @@
     consentKey: "sx_consent_external",
     herkunftKey: "sx_herkunft",
 
+    // Unsichtbares Spamfeld (Honeypot) in beiden Formularen. Bots füllen es aus, Besucher sehen es nicht.
+    honeypot: "sx_feld_3",
+
     fehlertext: "Senden hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@sapherax.com."
   };
 
@@ -170,7 +173,7 @@
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(body)
     }).then(function (res) {
-      if (res.status === 200) return res;
+      if (res.status === 200) { if (window.console) console.info("HubSpot: Anfrage gesendet (" + f.pageName + ")"); return res; }
       return res.json().catch(function () { return null; }).then(function (data) {
         var gruende = data && data.errors ? data.errors.map(function (e) { return e.errorType + (e.message ? " (" + e.message + ")" : ""); }) : [];
         if (window.console) console.error("HubSpot Formular abgelehnt, HTTP " + res.status + ": " + (gruende.join(", ") || "ohne Angabe"));
@@ -179,5 +182,12 @@
     });
   }
 
-  window.sxHubspot = { config: HS, auswahl: auswahl, send: send };
+  function istSpam(form) {
+    var el = form.querySelector('input[name="' + HS.honeypot + '"]');
+    var spam = !!(el && el.value);
+    if (spam && window.console) console.warn("HubSpot: Spamfeld ausgefüllt, Anfrage wurde nicht gesendet");
+    return spam;
+  }
+
+  window.sxHubspot = { config: HS, auswahl: auswahl, send: send, istSpam: istSpam };
 })();
